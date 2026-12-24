@@ -2,7 +2,58 @@
 
 Use a stable machine on mains power, with Low Power Mode off. Close other workloads. Keep the browser version, OS, power mode, Node version and machine fixed for the comparison. Record them alongside the results. The cloud run used Linux and emulation. The Mac run is an independent check.
 
-## Prepare two local builds
+## P4 · Single revision on the owner’s Mac
+
+The pending P4 check covers the four primary pages of `4870cfb` in three rounds. The historical paired procedure below compares older archives. Its separate runner is unnecessary for this single-revision check.
+
+Start at the repository root with Node 24, Python 3 and installed Google Chrome. Use a clean copy of the candidate. The example below prepares that copy from Git, serves uncompressed files on loopback and installs pinned tools only in a new temporary directory. It has not been run on the owner’s Mac. Use a private working directory with enough disk space for the traces. Keep other browser tests and builds closed. Run in Bash on mains power with Low Power Mode off.
+
+```bash
+(
+  set -euo pipefail
+  test "$(uname -s)" = Darwin
+  revision=4870cfbd5116cf327ed724349a7b89ffe0aa5f9b
+  export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  test -x "$CHROME_PATH"
+  unset SITE_URL
+  base=$(mktemp -d "$HOME/portfolio-p4.XXXXXXXX")
+  echo "Private reports in $base/results"
+  mkdir "$base/site" "$base/tools" "$base/results"
+  git archive "$revision" | tar -x -C "$base/site"
+  cd "$base"
+  (cd site && npm ci && npm run validate)
+  (cd tools && npm install --no-save --no-package-lock lighthouse@13.9.1 chrome-launcher@1.2.3)
+  { echo "$revision"; sw_vers; uname -m; node -v; "$CHROME_PATH" --version; pmset -g batt; } > results/environment.txt
+  python3 -m http.server 4187 --bind 127.0.0.1 --directory site/dist > results/server.log 2>&1 &
+  pid=$!
+  trap 'kill "$pid" 2>/dev/null || true' EXIT
+  sleep 2
+  kill -0 "$pid"
+  origin=http://127.0.0.1:4187
+  curl -fsS "$origin/" | cmp - site/dist/index.html
+  routes=(/ /work/sentriface-edge/ /work/android-rescue/ /work/gnss-command/)
+  names=(home edge rescue gnss)
+  for round in 0 1 2; do
+    for offset in 0 1 2 3; do
+      i=$(( (round + offset) % 4 ))
+      sample="results/${names[$i]}-$((round + 1))"
+      mkdir "$sample"
+      tools/node_modules/.bin/lighthouse "$origin${routes[$i]}" \
+        --form-factor=mobile --throttling-method=simulate \
+        --chrome-flags="--headless --disable-gpu" \
+        --only-categories=performance,accessibility,best-practices,seo \
+        --save-assets --output=json --output-path="$sample/report.json" \
+        > "$sample/audit.log" 2>&1 || echo "Failed" > "$sample/FAILED"
+    done
+  done
+)
+```
+
+Each CLI invocation starts a fresh Chrome profile. The rotating order keeps one audit active at a time. Retain all 12 directories, even for slow or failed samples. Inspect the JSON configuration, final URL, runtime errors, warnings and trace files before calculating medians. If a page lacks three valid samples, label it pending. Apply the scoring rules at the end of this document. Keep private reports outside the repository. Only a reproducible issue in the traces warrants a targeted change, followed by at most one verification cycle.
+
+## Historical paired comparison
+
+### Prepare two local builds
 
 Use Node 24, npm, Python 3 and an installed Chrome. Extract the P2B and P2C source archives separately. In the commands below the folders containing package.json are named `P2B` and `P2C`. Start in their parent directory. Leave SITE_URL unset.
 
@@ -18,7 +69,7 @@ mkdir -p audit-tools
 (cd audit-tools && npm install --no-save --no-package-lock lighthouse@13.9.1 chrome-launcher@1.2.3)
 ```
 
-## Run once
+### Run once
 
 Serve uncompressed files on loopback. Use the same terminal for the following commands. Confirm the two servers started and both pages load. Close any manual browser checks before running the sequence. Avoid captures, builds and other work until the script exits.
 

@@ -1,3 +1,7 @@
+# P4 · Qualification pending
+
+See the [qualification matrix, performance evidence and owner checklist](QUALIFICATION.md) for the review of `4870cfb`. P4 changes documentation only. The P3.1 handoff below records the approved implementation.
+
 # P3.1 · Editorial refinement
 
 The starting commit was `76e521a`, the remote tip of `feature/portfolio-v2`. This handoff covers the feature branch only. No merge, publication, hosting or infrastructure changes were made.

@@ -1,6 +1,6 @@
 # Delivery and rollback
 
-P3.1 is for feature branch review only. The following operations are for a future owner-approved release.
+The [P4 review](QUALIFICATION.md) leaves publication pending. The owner requested `release/legacy-main` as a snapshot of remote `main` at `a0ff087`. It preserves the earlier source without verifying the deployed build. The following operations are for a future owner-approved release.
 
 ## Development
 
