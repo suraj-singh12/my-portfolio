@@ -31,20 +31,30 @@ import { person } from '../content/site';
     </section>
     <Work />
     <Approach />
-    <section id="about">
-      <h2>About me</h2>
+    <section id="about" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
       <div>
-        <p class="statement">I like the part of building a product where a test changes my mind.</p>
+        <h3 class="statement">Independent projects</h3>
         <p>
-          I work across desktop and Android, from computer vision to offline mapping. I define
-          requirements, weigh architecture choices and review the implementation. Acceptance testing
-          often takes me back to the interface. If I have to explain what happens after a click, I’d
-          rather fix the wording before release.
+          I take my personal and open-source projects from requirements to release. I design the
+          interface, make architecture decisions and review the implementation.
         </p>
         <p>
-          I use Codex and Kiro throughout development to explore alternatives, write code and test
-          changes. I review that work, decide what still needs testing and manage the release.
+          I released Android Rescue Local for macOS. In one simulator test, the connection
+          dropped midway through a three-file transfer. After a retry, all three files
+          matched byte for byte.
         </p>
+        <h3 class="statement">JPMorgan Chase</h3>
+        <dl>
+          <div>
+            <dt>Software Engineer I</dt>
+            <dd><time datetime="2024-01">Jan 2024</time> – <time datetime="2025-04">Apr 2025</time></dd>
+          </div>
+          <div>
+            <dt>Software Engineering Intern</dt>
+            <dd><time datetime="2023-05">May 2023</time> – <time datetime="2023-07">Jul 2023</time></dd>
+          </div>
+        </dl>
       </div>
     </section>
   </div>
@@ -103,7 +113,7 @@ import { person } from '../content/site';
     border-top: 1px solid var(--line);
     padding-block: var(--section);
   }
-  #about div {
+  #about > div {
     max-width: 45rem;
   }
   .statement {
@@ -112,8 +122,30 @@ import { person } from '../content/site';
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
-  #about p + p {
+  #about p,
+  dl {
     margin-top: 1em;
+  }
+  p + .statement {
+    margin-top: 1.2em;
+  }
+  dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0;
+  }
+  dt {
+    font-size: 18px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  dd {
+    font: 500 14px/1.5 var(--mono);
+    color: var(--text);
   }
   @media (max-width: 1000px) {
     .illustration {
@@ -155,6 +187,11 @@ import { person } from '../content/site';
     }
     #about h2 {
       margin-bottom: 26px;
+    }
+  }
+  @media (max-width: 490px) {
+    dl > div {
+      flex-direction: column;
     }
   }
   @media (max-width: 360px) {

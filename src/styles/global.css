@@ -228,7 +228,7 @@ p {
     font-size: 12px;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 405px) {
   nav {
     gap: 3vw;
     font-size: 13px;
@@ -296,9 +296,9 @@ nav a:not(.contact) {
     height: 62px;
   }
   nav {
-    gap: 4px;
+    gap: 6px;
   }
-  .contact {
-    gap: 2px;
+  .contact svg {
+    display: none;
   }
 }

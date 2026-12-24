@@ -11,7 +11,7 @@ export interface Project {
   platform: string;
   status: string;
   summary: string;
-  decision: { question: string; answer: string };
+  decision: { title: string; detail: string };
   lead: string;
   role: string;
   image: ImageMetadata;
@@ -32,14 +32,14 @@ export const projects: Project[] = [
     platform: 'Desktop',
     status: 'In development',
     summary:
-      'A desktop tool for reviewing sensitive photos offline. Face matching helps narrow the search, and the reviewer makes the final call.',
+      'A desktop app for reviewing sensitive photos offline. Face matching narrows the search while the reviewer decides which photos are relevant.',
     decision: {
-      question: 'Can the photos stay here?',
-      answer:
-        'Before choosing a model, I ask who can see the pictures. Keeping the review on one computer means working within its limits, but the collection can stay with its owner.',
+      title: 'Keep photos local',
+      detail:
+        'I chose on-device review so a collection can stay on one computer. That means leaving enough computing power to browse photos while the search runs.',
     },
-    lead: 'Offline face matching for people who need to review photographs without sending them away.',
-    role: 'I define what stays on the computer, weigh architecture choices and review the interface language that explains a possible match.',
+    lead: 'I’m building a way to find a person in a photo collection without uploading anyone’s pictures.',
+    role: 'I set the requirements for offline review, evaluate desktop architecture options and design how the interface presents a possible match.',
     previewAlt: 'SentriFace Edge. An illustrated face formed from points on a dark background.',
     image: vision,
     art: 'vision',
@@ -47,11 +47,11 @@ export const projects: Project[] = [
     url: 'https://sentriface.in/',
     action: 'Visit SentriFace',
     outcome: {
-      title: 'Preparing for desktop release',
+      title: 'Preparing Edge for desktop use',
       detail:
-        'My work also covers installation, licensing, documentation and release qualification. Before release, I want a reviewer to be able to tell where the photos will stay before opening a collection.',
+        'I’m working through installation, licensing, documentation and release checks. I want reviewers to know where their photos will stay before they open a collection.',
       limits:
-        'Edge is in development. The public site says “Coming soon.” The illustration above is conceptual.',
+        'Edge is in development. The illustrations show the proposed workflow.',
     },
   },
   {
@@ -61,14 +61,14 @@ export const projects: Project[] = [
     platform: 'macOS & Android',
     status: 'Released · Local 3.1.0',
     summary:
-      'Recover files from an authorized Android phone to a Mac over USB or local Wi‑Fi. Send folders back without overwriting existing files.',
+      'Copy files from an authorized Android phone to a Mac, check what arrived and retry interrupted transfers over USB or local Wi-Fi.',
     decision: {
-      question: 'What if the cable slips out?',
-      answer:
-        'After a disconnect, the first thing I want to know is what made it across. A local transfer record lets me show which files are safe to skip and which still need attention.',
+      title: 'Retry only what’s left',
+      detail:
+        'I designed the retry flow around a receipt for each file. After a disconnect, the app can check completed copies and restart only the files that need it.',
     },
-    lead: 'When a phone starts failing, a progress bar tells you very little. Which files actually made it to your Mac?',
-    role: 'I shape the transfer workflow, review AI-assisted implementation and test how the interface handles a disconnect. I also manage release checks and packaging.',
+    lead: 'Rescue shows you which files made it from your Android phone to your Mac, even if the connection drops.',
+    role: 'I designed the transfer and retry flows, reviewed the implementation and tested disconnects in the simulator. I also managed release checks and packaging for macOS.',
     previewAlt: 'Android Rescue. The Local workspace with a simulated phone connected to a Mac.',
     image: rescue,
     art: 'transfer',
@@ -79,9 +79,9 @@ export const projects: Project[] = [
     outcome: {
       title: 'Android Rescue Local 3.1.0',
       detail:
-        'The published release record confirms that the Mac app and portable archive passed qualification checks. Both are unsigned and unnotarized. They require macOS 13 or later, Python and Android Platform-Tools.',
+        'The Mac app and portable archive passed software qualification. Both require macOS 13 or later, Python and Android Platform-Tools. Neither package is signed or notarized.',
       limits:
-        'Physical reconnect and clean-install checks remain open. Rescue Remote is a separate experimental prototype.',
+        'Reconnecting a physical phone and installing on a clean Mac still need testing. Rescue Remote is a separate prototype.',
     },
   },
   {
@@ -91,14 +91,14 @@ export const projects: Project[] = [
     platform: 'Android & desktop',
     status: 'Software-qualified pre-release · 2.0.0',
     summary:
-      'Android phones record positions out of Wi‑Fi range and sync to a laptop with saved maps when they reconnect. Field testing on physical devices is still pending.',
+      'Android phones record positions offline and sync them to a laptop on local Wi-Fi. A shared map shows where each teammate was last seen and when.',
     decision: {
-      question: 'How old is that dot on the map?',
-      answer:
-        'A dot can look current long after a phone goes quiet. I keep the last known position visible, mark it as old and leave the gap out of the distance travelled.',
+      title: 'Show the age of a fix',
+      detail:
+        'I keep the last known position on the map and flag it when it gets old. A gap in coverage never counts as straight-line travel.',
     },
-    lead: 'A phone can still get a satellite fix beyond Wi-Fi range. What should a coordinator see on the laptop while the team is out of contact?',
-    role: 'I work across Android and Command. I define when a position counts as delivered, review the mapping interface and plan acceptance checks for gaps in coverage.',
+    lead: 'Teams can record routes beyond Wi-Fi range and bring them together on a laptop with offline maps.',
+    role: 'I defined how Android and Command confirm delivery of each position. I review the map interface and plan field tests for gaps in coverage.',
     previewAlt: 'GNSS Android & Command. A fictional route across a contour map.',
     image: terrain,
     art: 'terrain',
@@ -107,11 +107,11 @@ export const projects: Project[] = [
     action: 'View on GitHub',
     release: 'v2.0.0',
     outcome: {
-      title: 'What 2.0.0 verifies',
+      title: 'Version 2.0.0 pre-release',
       detail:
-        'The software-qualified pre-release includes a debug Android APK and unsigned Command builds for macOS, Windows and Linux. The desktop builds passed automated smoke tests. The public demonstration uses an emulator and simulated positions.',
+        'The software-qualified pre-release includes a debug Android APK and unsigned Command builds for macOS, Windows and Linux. The desktop builds passed automated smoke tests. The demo uses simulated positions on an emulator.',
       limits:
-        'Field acceptance is open. Long offline periods, phone power management, live map downloads and SOS audio still need physical checks.',
+        'Field acceptance on physical devices is pending. Tests still need to cover long periods offline, phone power management, live map downloads and SOS audio.',
     },
   },
 ];

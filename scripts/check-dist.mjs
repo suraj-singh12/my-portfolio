@@ -15,9 +15,14 @@ if (process.env.SITE_URL) {
 const sitemap = read('sitemap.xml');
 assert(read('robots.txt').includes(site.href + 'sitemap.xml'));
 assert(!files.some((path) => path.endsWith('.map')));
+// Keep the visible contact options and structured profile in sync with owner approval.
+const contacts = ['https://www.linkedin.com/in/suraj-singh-5092/', 'https://github.com/suraj-singh12'];
 let checks = 0;
 for (const file of html) {
   const page = read(file);
+  const footer = page.match(/<footer\b[^>]*>(.*?)<\/footer>/s)[1];
+  const links = [...footer.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links.filter((href) => !href.startsWith('#')), contacts, file + ' contacts');
   const url = new URL(file.replace(/index\.html$/, ''), site);
   assert.equal((page.match(/<h1(?: |>|\n)/g) || []).length, 1, file);
   if (file === '404.html') {
@@ -26,6 +31,11 @@ for (const file of html) {
     assert(page.includes('rel="canonical" href="' + url.href + '"'), file);
     assert(sitemap.includes('<loc>' + url.href + '</loc>'), file);
     const graph = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+    assert.deepEqual(graph['@graph'][0].sameAs, contacts, file + ' profile links');
+    for (const field of ['title', 'description', 'image:alt']) {
+      const value = page.match(new RegExp('property="og:' + field + '" content="([^"]+)"'))?.[1];
+      assert(value && page.includes('name="twitter:' + field + '" content="' + value + '"'), file + ' ' + field);
+    }
     const preview = new URL(
       file === 'index.html' ? 'preview.jpg' : 'previews/' + file.split('/')[1] + '.jpg',
       site,

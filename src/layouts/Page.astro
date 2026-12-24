@@ -20,13 +20,14 @@ const description = project?.summary || person.intro;
 const preview = home + (project ? 'previews/' + project.slug + '.jpg' : 'preview.jpg');
 const previewAlt =
   project?.previewAlt ??
-  'Suraj Singh, Product Builder & Systems Engineer. An orange sun rises behind a mountain range.';
+  person.name + ', ' + person.role + '. A mountain trail connects three projects.';
 const profile = {
   '@type': 'Person',
   '@id': home + '#person',
   name: person.name,
   url: home,
-  sameAs: [person.github, person.linkedin].filter(Boolean),
+  description: person.intro,
+  sameAs: [person.linkedin, person.github],
 };
 const graph = {
   '@context': 'https://schema.org',
@@ -57,6 +58,7 @@ const graph = {
     <meta name="theme-color" content="#f9f8f4" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
     <link rel="icon" type="image/svg+xml" href={local('mark.svg')} />
     <link rel="preload" as="font" type="font/woff2" href={local('fonts/newsreader.woff2')} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={local('fonts/dm-sans.woff2')} crossorigin />
@@ -81,6 +83,8 @@ const graph = {
         <meta property="og:image:alt" content={previewAlt} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={preview} />
         <meta name="twitter:image:alt" content={previewAlt} />
@@ -103,7 +107,7 @@ const graph = {
       <nav aria-label="Main">
         <a href={local('#work')}>Work</a>
         <a href={local('#approach')}>Approach</a>
-        <a href={local('#about')}>About</a>
+        <a href={local('#about')}>Experience</a>
         <a class="contact" href="#contact">
           Contact <Icon name="down" size={16} />
         </a>
@@ -119,23 +123,16 @@ const graph = {
             Get in touch<span>.</span>
           </h2>
           <p>
-            Have a product idea or a tricky engineering question? I’d be glad to hear what you’re working
-            on.
+            For engineering roles or collaborations, send me a message on LinkedIn. I’d love to hear
+            what you’re building.
           </p>
         </div>
         <div class="actions">
-          {person.email && (
-            <a class="link" href={'mailto:' + person.email}>
-              Email <Icon />
-            </a>
-          )}
-          {person.linkedin && (
-            <a class="link" href={person.linkedin}>
-              LinkedIn <Icon />
-            </a>
-          )}
-          <a class="button" href={person.github}>
-            Find me on GitHub <Icon />
+          <a class="button" href={person.linkedin}>
+            Connect on LinkedIn <Icon />
+          </a>
+          <a class="link" href={person.github}>
+            GitHub <Icon />
           </a>
         </div>
       </div>

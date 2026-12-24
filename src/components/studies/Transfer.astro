@@ -16,9 +16,9 @@ const checks = [
 
 <section>
   <div class="split">
-    <h2>From phone to Mac</h2>
+    <h2>Copying from an authorized phone</h2>
     <p>
-      Start with a phone you own or have permission to use. Unlock it and authorize the Mac over USB or
+      Unlock a phone you own or have permission to use. Authorize the Mac over USB or
       pair over local Wi-Fi. Android controls which files are accessible. Local can’t recover deleted
       files or get past a screen lock.
     </p>
@@ -66,10 +66,11 @@ const checks = [
 </section>
 <section class="feature">
   <div class="label">Mac to phone · Simulator test</div>
-  <h2>The connection drops on file two.</h2>
+  <h2>One disconnect, two files to retry</h2>
   <p>
-    Share sends files and folders back without overwriting existing phone files. In a three-file test,
-    the simulator cut the connection during the second send. What should happen to the first file?
+    Share sends files and folders to the phone without overwriting existing files. In a test with
+    three files, the simulator dropped the connection during the second transfer. The first file
+    was already on the phone.
   </p>
   <table>
     <caption>Documented send test · Three synthetic files</caption>
@@ -113,15 +114,15 @@ const checks = [
   </a>
 </section>
 <section class="split">
-  <h2>A retry that seemed to do nothing</h2>
+  <h2>Keeping the retry screen open</h2>
   <div>
     <p>
-      Testing caught a narrow window after reconnection. The service had verified the phone and enabled
-      retry, but a late connection update could still dismiss the review just as someone opened it.
+      A simulator test exposed a race condition. Rescue verified the phone and enabled retry,
+      then a delayed connection update closed the review screen just as the user opened it.
     </p>
     <p>
-      The fix keeps the review open if the connection is the same. The regression test deliberately
-      delays that update to reproduce the timing.
+      The fix keeps the screen open when the update refers to the same connection. A regression
+      test delays that update to reproduce the original timing.
     </p>
   </div>
 </section>

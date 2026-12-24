@@ -17,11 +17,11 @@ const flow = [
 
 <section class="compare">
   <div>
-    <h2>A fresh fix on a disconnected phone</h2>
+    <h2>Position and connection status</h2>
     <p>
-      Satellite reception and Wi-Fi tell two different stories. In the first example the phone has a
-      recent fix. In the second, its last fix is already stale. In both, one observation is still waiting
-      for delivery.
+      An Android phone can still get a satellite fix when it loses Wi-Fi. The app shows the age of
+      that fix separately from its delivery status. In these tests, the first fix is one second old
+      and the second is 42 seconds old. Both are waiting to reach Command.
     </p>
     <p>
       Teams save maps and terrain on the laptop before going offline. When a phone falls out of range,
@@ -53,7 +53,7 @@ const flow = [
 </section>
 <section class="feature">
   <div class="label">Sync sequence · One observation</div>
-  <h2>When does a fix count as delivered?</h2>
+  <h2>Save the position before confirming delivery</h2>
   <div class="sequence">
     <div class="lanes" aria-hidden="true">
       <span>Android</span>
@@ -74,8 +74,8 @@ const flow = [
     </ol>
   </div>
   <p class="retry">
-    <strong>What if the receipt is lost?</strong> Android sends the observation again. Command recognizes
-    the duplicate and returns a receipt without adding another point to the track.
+    <strong>If the receipt gets lost,</strong> Android sends the observation again. Command
+    recognizes the duplicate and returns a receipt without adding another point to the track.
   </p>
   <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation">
     Read the architecture notes <Icon size={16} />
@@ -83,15 +83,14 @@ const flow = [
 </section>
 <section class="decisions">
   <div>
-    <h2>Would you draw that line?</h2>
+    <h2>Gaps in the route</h2>
     <p>
-      Two good fixes can still be a bad measure of travel. Someone might have doubled back between them.
-      Command checks quality and timing before including a fix in the track. A gap adds no straight-line
-      distance. Saved recordings let the team revisit the history.
+      Someone might double back between two readings. Command checks the quality and timing of
+      each fix and excludes gaps from the distance travelled. Teams can review the saved route later.
     </p>
   </div>
   <div>
-    <h2>Has someone seen the SOS?</h2>
+    <h2>Acknowledging an SOS</h2>
     <p>
       A receipt tells the phone that the laptop stored the SOS. The alert stays open until an operator
       acknowledges it. An enrolled phone can then show the sender that a person has responded.

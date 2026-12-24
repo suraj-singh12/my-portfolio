@@ -34,7 +34,7 @@ const { outcome, release, url } = project;
       <slot />
       <section class="outcome split" id="status">
         <div>
-          <div class="label">{release ? 'Release evidence' : 'Development status'}</div>
+          <div class="label">{release ? 'Release notes' : 'Development status'}</div>
           <h2>{outcome.title}</h2>
         </div>
         <div>
@@ -43,7 +43,7 @@ const { outcome, release, url } = project;
           <div class="actions">
             {release && (
               <a class="button" href={url + '/releases/tag/' + release}>
-                Release {release} <Icon />
+                View {release} <Icon />
               </a>
             )}
             <a class={release ? 'link' : 'button'} href={url}>

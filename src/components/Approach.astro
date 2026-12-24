@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 ---
 
 <section id="approach" aria-labelledby="approach-heading">
-  <h2 id="approach-heading">My approach</h2>
+  <h2 id="approach-heading">Engineering decisions</h2>
   <div class="notes">
     {projects.map(({ art, decision, slug, name }, i) => (
       <article>
@@ -62,8 +62,8 @@ import Icon from './Icon.astro';
             </>
           )}
         </svg>
-        <h3>{decision.question}</h3>
-        <p>{decision.answer}</p>
+        <h3>{decision.title}</h3>
+        <p>{decision.detail}</p>
         <a class="link" href={study(slug)}>
           <span class="label">{number(i)}</span>
           {name} <Icon name="arrow" size={17} />

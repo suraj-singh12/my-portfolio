@@ -1,12 +1,10 @@
 export const person = {
   name: 'Suraj Singh',
-  role: 'Product Builder & Systems Engineer',
+  role: 'Software Engineer & Product Builder',
   intro:
-    'I design, build and ship software for when networks drop, devices fail or data needs to stay private.',
+    'I build offline-first apps for desktop and Android. My work spans computer vision, file recovery and mapping for teams beyond Wi-Fi range.',
   github: 'https://github.com/suraj-singh12',
-  // Leave optional channels empty until the owner approves them.
-  linkedin: '',
-  email: '',
+  linkedin: 'https://www.linkedin.com/in/suraj-singh-5092/',
 };
 
 export const local = (path = '') => import.meta.env.BASE_URL.replace(/\/?$/, '/') + path;
