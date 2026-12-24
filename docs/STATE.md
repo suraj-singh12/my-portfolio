@@ -1,22 +1,41 @@
-# P2C local handoff · 24 December 2026
+# P3 · Professional positioning
 
-The P2C candidate is prepared locally on `feature/portfolio-v2` in the existing public `suraj-singh12/my-portfolio` repository, based on legacy main commit `a0ff087f7d88080882ed99d9fbf87d4579982de8`. The remote branch was created from that commit. The owner has authorized branch preparation. The legacy `main` and Firebase-hosted site remain unchanged. P2C content and imagery are provisional. The owner has approved uploading this draft candidate to the public feature branch. Final content and imagery approval, production publication, deployment and DNS changes remain pending.
+Review branch `feature/portfolio-v2` continues P2C at `9193b8d`. The owner approved the branch update only. No deployment, merge, infrastructure or hosting change is part of P3.
 
-**The 95 mobile performance target remains open.** Paired medians moved from 90 to 88 on Home, 93 to 73 on SentriFace Edge, 80 to 85 on Android Rescue and 86 to 97 on GNSS Android & Command. Each page saved one request and 73,788–88,204 transferred bytes. Median LCP improved on all four. Every final run stayed below 2.5 s with zero layout shift. Timing varied too much to establish a speedup or rule out a regression on Home or Edge. Verify on a stable Mac before relying on these scores.
+## Before and after
 
-## Implementation
+| Area | P2C | P3 |
+| --- | --- | --- |
+| Introduction | “Product Builder & Systems Engineer” with a general description of failure scenarios | “Software Engineer & Product Builder” with desktop, Android, computer vision, recovery and offline mapping in the first two sentences |
+| Experience | Personal philosophy and tool names | Independent projects, an Android Rescue release and simulator result, then two dated former roles |
+| Work | Questions about privacy, cables and map markers | Concrete decisions about local photo review, retry receipts and the age of a position |
+| Case studies | Some introductions led with questions and repeated caveats | Product benefit, contribution, implementation choices and a separate section on delivery and remaining tests |
+| Contact and sharing | GitHub alone and the previous designation on four images | LinkedIn for conversations, GitHub for code, refreshed share cards and matching profile links |
 
-Each route imports its own narrative into Study. Keep the entry filename and typed slug aligned. Astro inlines the small styles. Newsreader uses the original heading optical size throughout. The compact Rescue screenshot has responsive sources and a keyboard-accessible full-size link. The introduction, evidence, limitations, routes, metadata, local assets and script-free interactions remain intact. No dependency changes.
+The legacy `main` source at `a0ff087` and a local legacy build were reviewed separately. The Cloud network denied access to the live Firebase hostname, so the deployed version could not be compared directly. The older web-development introduction and six-project technology catalogue add little alongside the three current case studies. The legacy CV link dates to 2024. Its contents and currency were not verified. The existing outdoor portrait would need fresh approval before reuse.
 
-## Production checks
+## Owner checklist
 
-Both root and the original `/portfolio/` test path passed `npm run validate` with zero diagnostics, five documents and 125 internal references each. Astro preview returned 200 for all four routes and the custom 404 body with status 404 for an unknown path on both bases. Titles, canonical links, metadata, JSON-LD, robots, sitemap and social assets matched P2B at root. GitHub remains the sole contact. No private Edge source was accessed or linked. External availability was not retested.
+- [x] Describe current work as independent projects. JPMorgan Chase appears only as past experience. Software Engineer I ran from January 2024 through April 2025. The software engineering internship ran from May through July 2023. Only roles and dates were approved.
+- [x] Keep GitHub and add the owner-confirmed LinkedIn profile. Leave email, portrait and CV out of this revision.
+- [ ] If requested later, supply a current, public-safe PDF, a cleared portrait and an explicitly approved professional address. Check the PDF text, metadata and links before inclusion.
+- [ ] Before publication, review the designation, first-person contributions, contact invitation and release labels. Check the public Edge landing page again given the earlier HTTP 503. Keep the review concept distinct from released software.
+- [ ] Reconfirm web and social rights for the mark, mountain, diagrams, synthetic imagery, Android captures, GNSS extracts and share cards. Keep the attribution and license described in [Content](CONTENT.md).
 
-Linux Chromium 156 and Playwright WebKit 26.5 passed both bases at ten widths from 320 to 1920 px. Checks covered image decoding, overflow, local requests, console errors, skip navigation, focus, mountain hover and reduced motion, status links, next and return paths, 404 recovery and touch with scripts disabled, including opening original images. No physical device, Safari, Brave, Mac or deployed site was tested.
+Android Rescue Local 3.1.0 is released. Its three-file retry result comes from a simulator. Physical reconnection and clean installation remain open. GNSS Android & Command 2.0.0 is a software-qualified pre-release. Physical field acceptance is pending.
 
-Reviewed all four pages before and after at 320, 390, 768, 1024, 1440 and 1920 px. The mountain, diagrams and reading order held. Minor type rasterization changed. Only Rescue changed full-page height, by 23–68 px. The four unchanged share cards retain readable titles at reduced size. Fine UI details still need the page or full-size view. The visual archive includes 48 full pages, nine paired comparisons (P2B left) and the four share cards.
+## P3 verification
 
-## Paired mobile measurements
+- Node 24.22.3, npm locked install. Both `npm run validate` and `SITE_URL=https://suraj-singh12.github.io/my-portfolio/ npm run validate` passed. Each had zero errors, warnings or hints, five documents and 125 internal references. No client scripts, external stylesheets or new dependencies.
+- Astro preview returned 200 for the home page and three studies and the custom 404 with status 404 for a missing route under each base.
+- Linux Chromium 156 with Playwright checked all five documents at 15 widths from 320 to 1920 px on both bases. No horizontal overflow or image decoding failures. Reviewed desktop (1440 × 960) and mobile (390 × 844) screenshots. Keyboard focus, skip link, reduced motion, mountain navigation, status and next links, experience and contact navigation, 404 recovery and script-free touch navigation passed. Axe-core 4.14.1 reported no violations in ten root-build scans across both sizes. These checks do not cover physical devices or other browser engines.
+- Checked footer and Person links against approved URLs, canonical paths, sitemap, robots, JSON-LD, Open Graph and Twitter tags. Inspected all four 1200 × 630 previews. External destinations were checked by URL only. No private product sources, unapproved contact channels or legacy personal assets were added.
+- Compared with a local build of `9193b8d` at both capture widths. The four content pages fetched the same subresources with the same body sizes. Observed initial CLS was zero. Gzip level 6 HTML grew by 175 bytes on Home, 65 on Edge, 83 on Rescue and 59 on GNSS. These are local payload and layout checks only. No new Lighthouse cycle was run.
+
+**Performance qualification remains open.** Preserve [the paired Mac procedure and targets](PERFORMANCE.md). Medians must reach 95 in all categories with LCP below 2,500 ms and CLS below 0.1. See [deployment controls](DEPLOYMENT.md) for any separately authorized future release.
+
+## Historical P2C measurements
+
 
 Lighthouse 13.9.1 and Chromium 156.0.8078.79 ran under Node 24.22.3 on a Linux x86-64 cloud VM (AMD EPYC 7763, four CPU equivalents by quota, 16 GiB). Each cold headless run used a fresh profile, GPU disabled and a loopback static server. Mobile simulation used 412 × 823 at 1.75×, 150 ms RTT, 1,638.4 Kbps and 4× CPU slowdown. Three fixed rounds rotated the first route and alternated which build ran first in each adjacent pair. No concurrent builds or captures. All samples retained.
 
@@ -28,13 +47,3 @@ Lighthouse 13.9.1 and Chromium 156.0.8078.79 ran under Node 24.22.3 on a Linux x
 | GNSS | 86 → 97 | 1.11 | 202 | 76,167 |
 
 All 24 audits scored 100 for accessibility, best practices and SEO. The full 24 reports, trace summaries, CSV and runner accompany the P2C report. For an independent check use [the Mac procedure](PERFORMANCE.md). Do not pool older handoff scores with these runs.
-
-## Owner approval for P3
-
-- [ ] Confirm “Suraj Singh”, “Product Builder & Systems Engineer”, the full “I design, build and ship software…” introduction, GitHub profile, contact invitation, author metadata and footer.
-- [ ] Approve “I like the part of building a product where a test changes my mind”, both About paragraphs including Codex and Kiro, and all three “My approach” decisions.
-- [ ] Check every “My contribution” and outcome. For Edge, confirm local review, wording, architecture, setup, licensing and qualification responsibilities. Keep it in development. Recheck the public standby page, which returned HTTP 503 in P2B.
-- [ ] Confirm Rescue workflow, AI review, disconnect testing and packaging. Local 3.1.0 is released. Keep simulator testing separate from physical reconnect and clean-install checks, which remain open. Verify GNSS delivery rules, interface review and acceptance planning. Version 2.0.0 is a software-qualified pre-release with field acceptance pending.
-- [ ] Clear the SS mark, mountain, anonymous face concept, fictional route, diagrams and four social cards. Confirm web and social rights for both Rescue hero crops, `selection.png` and `receipt.png`, including synthetic data labels. Confirm GNSS `fresh.png` and `stale.png` crops, attribution and GPL notice. See [content and provenance](CONTENT.md) for provenance.
-
-Review [deployment controls](DEPLOYMENT.md) only for a separately authorized release.

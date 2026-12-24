@@ -8,7 +8,7 @@ Astro 7 generates independent HTML documents. TypeScript is strict. CSS handles 
 | `src/content/site.ts` | Person, contact links, URL helpers and numbering |
 | `src/content/projects.ts` | Ordered project records, images, release status, decisions, introduction, contribution, outcome, preview descriptions and public links |
 | `src/layouts/Page.astro` | HTML shell, fonts, navigation, footer, sharing data and JSON-LD |
-| `src/pages/index.astro` | Home, introduction, principles and about copy |
+| `src/pages/index.astro` | Home, introduction and approved experience with semantic dates |
 | `src/components/` | Range links, Work gallery, Artwork treatments, Approach diagrams and Icon paths |
 | `src/pages/work/*.astro` | A static entry per slug, importing only the relevant narrative and its scoped styles |
 | `src/layouts/Study.astro` | Shared case-study shell, status links and next study, with a narrative slot |
@@ -17,7 +17,7 @@ Astro 7 generates independent HTML documents. TypeScript is strict. CSS handles 
 | `src/pages/` | Also contains 404, sitemap and robots endpoints |
 | `src/assets/`, `public/` | Build-processed images, static mark, social images, fonts and notices |
 | `src/styles/global.css` | Tokens, shared type, interactions and responsive shell |
-| `scripts/check-dist.mjs` | Inspect production HTML and resolve references against emitted files |
+| `scripts/check-dist.mjs` | Check emitted references, approved contacts, profile data and social tags |
 
 Use `local('path/')` without a leading slash and `study(slug)`. The helper normalizes the trailing slash in BASE_URL, so preview accepts both URL forms. Keep the origin separate when building absolute metadata. The sitemap, gallery, navigation and route entries use the same typed records. Each entry calls `projectFor` with its slug. Check that the filename matches the slug. Astro includes component CSS for everything imported by an entry, even if a branch would omit the markup. Keep narrative imports in those entries.
 

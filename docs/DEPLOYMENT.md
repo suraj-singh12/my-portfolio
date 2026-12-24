@@ -1,6 +1,6 @@
 # Delivery and rollback
 
-The initial handoff is local only. The following operations are for a future owner-approved release.
+P3 is a review branch only. The following operations are for a future owner-approved release.
 
 ## Development
 

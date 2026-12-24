@@ -1,6 +1,8 @@
 # Suraj Singh · Portfolio
 
-P2C is a local release candidate for owner review. Publication is pending separate authorization. The home page links to three case studies through both a mountain route and a project gallery. All reading and navigation work without scripts. Only GitHub is enabled for contact.
+P3 presents Suraj Singh’s independent engineering work and previous experience. The mountain route and gallery lead to three case studies. Visitors can connect on LinkedIn or explore public code on GitHub. All reading and navigation work without scripts.
+
+See the [P3 content comparison, approval checklist and verification results](docs/STATE.md). The feature branch is for review. Deployment requires separate authorization.
 
 ## Run locally
 
@@ -29,7 +31,7 @@ The default canonical target is the **proposed** custom domain. No domain or pub
 
 | URL relative to the deployment | Purpose |
 | --- | --- |
-| `/` | Work, approach, about and contact |
+| `/` | Work, engineering decisions, experience and contact |
 | `/work/sentriface-edge/` | Local computer vision and human review |
 | `/work/android-rescue/` | Authorized file recovery and transfer |
 | `/work/gnss-command/` | Offline team positioning |
@@ -39,4 +41,4 @@ The default canonical target is the **proposed** custom domain. No domain or pub
 
 Read [current state](docs/STATE.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN_SYSTEM.md), [content and licensing](docs/CONTENT.md), [performance checks](docs/PERFORMANCE.md) and [deployment and rollback](docs/DEPLOYMENT.md). Contributors using agents should also read [AGENTS.md](AGENTS.md).
 
-This candidate is prepared on `feature/portfolio-v2` in [my-portfolio](https://github.com/suraj-singh12/my-portfolio). The existing `main` branch and Firebase-hosted portfolio remain unchanged. Review the content, imagery and performance before any public source upload or deployment. The future integration branch and hosting destination are subject to owner review. Only run the publish workflow after owner authorization.
+This candidate is prepared on `feature/portfolio-v2` in [my-portfolio](https://github.com/suraj-singh12/my-portfolio). The existing `main` branch and Firebase-hosted portfolio remain unchanged. Review the content, imagery and performance before deployment. The future integration branch and hosting destination are subject to owner review. Only run the publish workflow after owner authorization.
