@@ -2,7 +2,7 @@ export const person = {
   name: 'Suraj Singh',
   role: 'Software Engineer & Product Builder',
   intro:
-    'I build offline-first apps for desktop and Android. My work spans computer vision, file recovery and mapping for teams beyond Wi-Fi range.',
+    'I build desktop software, Android apps and computer vision tools with a focus on reliability, privacy and offline use.',
   github: 'https://github.com/suraj-singh12',
   linkedin: 'https://www.linkedin.com/in/suraj-singh-5092/',
 };

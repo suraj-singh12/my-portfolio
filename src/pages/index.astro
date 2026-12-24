@@ -15,13 +15,14 @@ import { person } from '../content/site';
           {person.name}<span>.</span>
         </h1>
         <div class="role">{person.role}</div>
-        <p>{person.intro}</p>
+        <p class="summary">{person.intro}</p>
+        <p class="previous">Previously a Software&nbsp;Engineer at JPMorgan&nbsp;Chase.</p>
         <div class="actions">
           <a class="button" href="#work">
             View work <Icon name="down" />
           </a>
-          <a class="link" href={person.github}>
-            GitHub <Icon size={17} />
+          <a class="link" href={person.linkedin}>
+            LinkedIn <Icon size={17} />
           </a>
         </div>
       </div>
@@ -36,13 +37,14 @@ import { person } from '../content/site';
       <div>
         <h3 class="statement">Independent projects</h3>
         <p>
-          I take my personal and open-source projects from requirements to release. I design the
-          interface, make architecture decisions and review the implementation.
+          I set the direction for my personal and open-source projects, from the interface to the
+          underlying architecture. For SentriFace Edge, I’m designing how people review possible
+          face matches. For GNSS, I defined how Android phones sync positions with a laptop.
         </p>
         <p>
-          I released Android Rescue Local for macOS. In one simulator test, the connection
-          dropped midway through a three-file transfer. After a retry, all three files
-          matched byte for byte.
+          On Android Rescue, I designed how interrupted transfers resume, reviewed the code and
+          tested disconnects in a simulator. I managed the macOS release, shipping both an app
+          and a portable archive.
         </p>
         <h3 class="statement">JPMorgan Chase</h3>
         <dl>
@@ -93,15 +95,22 @@ import { person } from '../content/site';
     height: 2px;
     background: var(--accent);
   }
-  .intro p {
+  .summary {
     font-size: clamp(18px, 1.44vw, 22px);
     line-height: 1.52;
     letter-spacing: -0.019em;
     max-width: min(23em, 94%);
     margin-top: 22px;
   }
+  .previous {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: clamp(14px, 1.12vw, 17px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
   .actions {
-    margin-top: 32px;
+    margin-top: 28px;
   }
   .illustration {
     width: 109%;
@@ -152,7 +161,7 @@ import { person } from '../content/site';
       width: 106%;
       margin-left: 1%;
     }
-    .intro p {
+    .summary {
       font-size: 17px;
       margin-top: 16px;
     }
@@ -176,7 +185,7 @@ import { person } from '../content/site';
       margin-top: 10px;
       font-size: clamp(15px, 4.55vw, 22px);
     }
-    .intro p {
+    .summary {
       font-size: clamp(17px, 4.55vw, 20px);
       max-width: 24em;
       margin-top: 18px;
@@ -198,7 +207,7 @@ import { person } from '../content/site';
     .hero {
       padding-top: 21px;
     }
-    .intro p {
+    .summary {
       margin-top: 14px;
       font-size: 16px;
     }

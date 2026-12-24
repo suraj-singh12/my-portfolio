@@ -36,9 +36,9 @@ const checks = [
       </a>
       <h3>Choose what to save</h3>
       <p>
-        Quick Rescue groups files by category. Files lets you pick individual items. Review the
-        destination and exclusions before copying. If the scan stopped early, you have to acknowledge the
-        gaps.
+        Choose categories in Quick Rescue or pick individual items in Files. Before copying, check
+        where the files will go and what’s missing. If a scan ends early, Rescue asks you to
+        confirm that you want to continue with a partial list.
       </p>
     </div>
     <div>
@@ -53,14 +53,13 @@ const checks = [
       </a>
       <h3>Read the receipt</h3>
       <p>
-        The Mac records a SHA-256 digest for each saved file. Comparing it with the phone is a separate
-        check for eligible files on supported phones. Here both files passed. After a disconnect,{' '}
+        The Mac records a SHA-256 checksum for each copy. On supported phones, Rescue can also
+        compare eligible files with the originals. Both files shown here matched. After a disconnect,{' '}
         <strong>Resume copy</strong> rechecks receipts and restarts incomplete files from the beginning.
       </p>
     </div>
     <figcaption>
-      Selection and verification details from two public simulator captures. All file data is synthetic.
-      Select either image to enlarge it.
+      Two separate simulator examples with synthetic files. Select either image to enlarge it.
     </figcaption>
   </figure>
 </section>
@@ -73,7 +72,7 @@ const checks = [
     was already on the phone.
   </p>
   <table>
-    <caption>Documented send test · Three synthetic files</caption>
+    <caption>Three synthetic files sent to the simulated phone</caption>
     <thead>
       <tr>
         <th scope="col">Item</th>
@@ -110,7 +109,7 @@ const checks = [
     file costs time, but makes it clear what still needs checking.
   </p>
   <a href={project.url + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md'} class="link citation">
-    Read the acceptance record <Icon size={16} />
+    Read the simulator test results <Icon size={16} />
   </a>
 </section>
 <section class="split">

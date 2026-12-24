@@ -17,6 +17,8 @@ assert(read('robots.txt').includes(site.href + 'sitemap.xml'));
 assert(!files.some((path) => path.endsWith('.map')));
 // Keep the visible contact options and structured profile in sync with owner approval.
 const contacts = ['https://www.linkedin.com/in/suraj-singh-5092/', 'https://github.com/suraj-singh12'];
+const hero = read('index.html').match(/<section class="hero"[^>]*>(.*?)<\/section>/s)[1];
+assert(hero.includes('href="' + contacts[0] + '"'), 'Missing approved LinkedIn profile in hero');
 let checks = 0;
 for (const file of html) {
   const page = read(file);

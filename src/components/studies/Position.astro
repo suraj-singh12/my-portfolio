@@ -9,19 +9,19 @@ interface Props {
 const { project } = Astro.props;
 const flow = [
   ['Save', 'Android records the fix locally, even when Command is out of reach.'],
-  ['Send', 'Back on local Wi-Fi, the phone sends the pending observation.'],
-  ['Store', 'Command commits it to SQLite before sending a receipt.'],
-  ['Confirm', 'The phone can now mark the observation as delivered.'],
+  ['Send', 'Back on local Wi-Fi, the phone sends the saved position.'],
+  ['Store', 'Command saves the position in SQLite before sending a receipt.'],
+  ['Confirm', 'The phone marks the position as delivered when it gets the receipt.'],
 ];
 ---
 
 <section class="compare">
   <div>
-    <h2>Position and connection status</h2>
+    <h2>A fresh position without Wi-Fi</h2>
     <p>
-      An Android phone can still get a satellite fix when it loses Wi-Fi. The app shows the age of
-      that fix separately from its delivery status. In these tests, the first fix is one second old
-      and the second is 42 seconds old. Both are waiting to reach Command.
+      A phone can get a satellite fix even when it can’t reach the laptop. Android shows how old
+      that fix is and whether Command has received it. In these tests, one fix is a second old
+      and the other is 42 seconds old. Both are still on the phone, waiting to sync.
     </p>
     <p>
       Teams save maps and terrain on the laptop before going offline. When a phone falls out of range,
@@ -46,14 +46,13 @@ const flow = [
       />
     </div>
     <figcaption>
-      Android interface tests · Cropped day and night examples from the public comparison. These are test
-      values.
+      Android interface tests · Day and night views with test positions.
     </figcaption>
   </figure>
 </section>
 <section class="feature">
-  <div class="label">Sync sequence · One observation</div>
-  <h2>Save the position before confirming delivery</h2>
+  <div class="label">How one position reaches Command</div>
+  <h2>Save first, then confirm delivery</h2>
   <div class="sequence">
     <div class="lanes" aria-hidden="true">
       <span>Android</span>
@@ -74,7 +73,7 @@ const flow = [
     </ol>
   </div>
   <p class="retry">
-    <strong>If the receipt gets lost,</strong> Android sends the observation again. Command
+    <strong>If the receipt gets lost,</strong> Android sends the position again. Command
     recognizes the duplicate and returns a receipt without adding another point to the track.
   </p>
   <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation">

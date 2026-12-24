@@ -1,6 +1,6 @@
 # Delivery and rollback
 
-P3 is a review branch only. The following operations are for a future owner-approved release.
+P3.1 is for feature branch review only. The following operations are for a future owner-approved release.
 
 ## Development
 

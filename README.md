@@ -1,8 +1,8 @@
 # Suraj Singh · Portfolio
 
-P3 presents Suraj Singh’s independent engineering work and previous experience. The mountain route and gallery lead to three case studies. Visitors can connect on LinkedIn or explore public code on GitHub. All reading and navigation work without scripts.
+P3.1 introduces Suraj Singh’s desktop, Android and computer vision work alongside his previous engineering experience. The mountain route and gallery lead to three case studies. Visitors can connect on LinkedIn or explore public code on GitHub. All reading and navigation work without scripts.
 
-See the [P3 content comparison, approval checklist and verification results](docs/STATE.md). The feature branch is for review. Deployment requires separate authorization.
+See the [P3.1 content comparison, approval checklist and verification results](docs/STATE.md). The feature branch is for review. Deployment requires separate authorization.
 
 ## Run locally
 
