@@ -1,4 +1,19 @@
-# Main · Résumé and link behavior
+# Live project tracker · Portfolio
+
+[Handoff](HANDOFF.md) · [Owner map](../user-docs/SYSTEM_MAP.md) · [Operating procedure](OPERATIONS.md)
+
+**24 December 2026** · [Approved editorial work](https://github.com/suraj-singh12/my-portfolio/commit/c21f594b195df87cb56cf0078c9ecd75615ed684) preceded the résumé and link change documented below. [7aea133](https://github.com/suraj-singh12/my-portfolio/commit/7aea133f619c6ac872be27970d70198ce1d9b58d) was the matching main and dev record. Source integrated. Publication pending. No hosted state inferred.
+
+**Settled** · Keep the accepted design and concise homepage. The studies carry evidence and limits so the overview remains easy to scan. Preserve the owner-approved September 2024 résumé viewer pending a replacement decision. [Design](DESIGN_SYSTEM.md) · [Content](CONTENT.md)
+
+**Next in order**
+
+1. Editor and owner · The GNSS study currently cites 2.0.0. [2.1.0](https://github.com/suraj-singh12/gnss-android-tracking/releases/tag/v2.1.0) is a newer software pre-release. Decide whether to retain the dated case study or update the public claims and previews. No public copy changed here.
+2. Reviewer · Verify all external destinations signed out, document asset rights and run the native Mac and performance checklist on the exact candidate. Record results and unresolved gaps.
+3. Owner · Publication remains blocked pending the above evidence, destination, previous live version and specific approval. Use [delivery](DEPLOYMENT.md). Retain the evidence below as dated history.
+
+## Résumé and link behavior
+
 
 Verified [`56ee232`](https://github.com/suraj-singh12/my-portfolio/commit/56ee2328cd3e6d2454e6ce3bca90f6064e2a0fc9) on both remote branches after promotion from `dev`. This follow-up updates the record only. The owner approved the September 2024 résumé. Its Drive viewer uses the same file ID as the legacy download. Sharing settings are unchanged.
 
