@@ -3,7 +3,7 @@
 ## Start a change
 
 1. Read [AGENTS.md](../AGENTS.md). Confirm this is the dedicated portfolio checkout with `git remote -v`, `git status -sb` and `git branch -vv`. Check the remote tips with `git ls-remote --heads origin`. Preserve any local work. Never include credentials in remote URLs.
-2. Use the existing `dev` branch for integration. If starting from a fresh clone before the first dev push, obtain the accepted development changes before editing. Keep the stable branch separate.
+2. Fetch the current branches. Start from a clean `dev` and use `git pull --ff-only origin dev`. Investigate any divergence before editing.
 3. Update [typed content and evidence](CONTENT.md) first. Review release tags and their qualification notes, then check each claim against those records. When offline, preserve the last verified wording and flag checks as pending. Check permission to reuse all visual material in the site and social images. Never add real personal tracks, files or face data.
 
 ## Review a change
@@ -18,6 +18,6 @@
 
 ## After every merge into main
 
-1. Check the merged SHA and changed files. Re-read every affected project document and user guide, including README, setup, editing instructions, operating procedures, diagrams, state, qualification and rollback guidance. Correct them to match the merged behavior. Record the revision reviewed and any remaining gaps.
+1. Compare `git rev-parse main` with `git ls-remote origin refs/heads/main` and inspect the changed files. Verify the remote tips again after any documentation commit. Re-read every affected project document and user guide, including README, setup, editing instructions, operating procedures, diagrams, state, qualification and rollback guidance. Correct them to match the merged behavior. Record the revision reviewed and any remaining gaps.
 2. Verify the documented commands on that revision. Keep credentials and machine-specific paths out of examples. Reconcile dev with the approved main history when authorized. Avoid duplicate workflow runs.
 3. A merge and a public release are separate decisions. Follow [delivery and rollback](DEPLOYMENT.md) only with specific approval for the intended target. Record the previous live release, the new SHA, actual origin and post-release checks. If a rollback is needed, verify the target with the owner first.

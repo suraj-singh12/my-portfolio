@@ -6,12 +6,12 @@ Astro 7 generates independent HTML documents. TypeScript is strict. CSS handles 
 | --- | --- |
 | `astro.config.mjs` | Derive the origin and base path from one absolute SITE_URL |
 | `src/content/site.ts` | Person, about, employer, dates, contact links, URL helpers and numbering |
-| `src/content/projects.ts` | Ordered project records, images, release status, decisions, introduction, contribution, outcome, preview descriptions and public links |
+| `src/content/projects.ts` | Ordered project records, images, release status, decisions, introduction, project role, outcome, preview descriptions and public links |
 | `src/layouts/Page.astro` | HTML shell, fonts, navigation, footer, sharing data and JSON-LD |
 | `src/pages/index.astro` | Home, introduction and approved experience with semantic dates |
 | `src/components/` | Range links, Work gallery, Artwork treatments, Approach diagrams and Icon paths |
 | `src/pages/work/*.astro` | A static entry per slug, importing only the relevant narrative and its scoped styles |
-| `src/layouts/Study.astro` | Shared case-study shell, status links and next study, with a narrative slot |
+| `src/layouts/Study.astro` | Shared case-study shell, Project role, status links and next study, with a narrative slot |
 | `src/components/studies/` | Opening and the three narratives. The typed art key selects the opening treatment. |
 | `src/styles/studies.css` | Case-study typography, reading width, evidence section and navigation |
 | `src/pages/` | Also contains 404, sitemap and robots endpoints |

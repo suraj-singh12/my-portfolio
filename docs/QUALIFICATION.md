@@ -1,5 +1,7 @@
 # P4 release qualification
 
+Historical review of `4870cfb`. See [current checks and outstanding gates](STATE.md) for the integrated site.
+
 **Decision · Pending.** The reviewed site is `4870cfbd5116cf327ed724349a7b89ffe0aa5f9b` on `feature/portfolio-v2`. The local checks found no reproducible defect that warranted a change to the site. This report does not authorize publication.
 
 The owner requested a branch preserving the previous portfolio. At creation, [release/legacy-main](https://github.com/suraj-singh12/my-portfolio/tree/release/legacy-main) and remote `main` both pointed to `a0ff087f7d88080882ed99d9fbf87d4579982de8`. This records Git history. The identity of the build served by Firebase was not checked. No merge, deployment, DNS, hosting or Pages change occurred.

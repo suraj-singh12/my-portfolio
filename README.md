@@ -2,23 +2,31 @@
 
 A static Astro portfolio for Suraj Singh. The mountain links to three case studies. The rest of the homepage covers engineering decisions, independent projects, previous experience and contact. Use the sun or moon in the header to change appearance. With scripts disabled the site follows the system theme and every link still works.
 
-**Status** · The editorial refinement on `dev` awaits final acceptance. `main` holds the approved version. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
+**Status** · The editorial update is on `main`. Publication is pending. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
 
 ## Run locally
 
-Use Node 24 and npm. Run commands in the directory containing this file.
+Use Node 24 and npm. To review the latest source in a clean checkout, run these commands from the repository root.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git rev-parse HEAD
+npm ci
+npm run validate
+npm run preview
+```
+
+Open the address printed by Astro. Compare the revision with the handoff before running [Mac qualification](docs/PERFORMANCE.md). Stop the preview with Control-C.
+
+For edits on an up-to-date `dev` branch, use the development server.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Astro, normally http://localhost:4321/. For a production preview, stop the dev server and run the following.
-
-```sh
-npm run validate
-npm run preview
-```
+The development server normally uses http://localhost:4321/.
 
 - `npm run check` runs strict Astro and TypeScript diagnostics.
 - `npm run build` writes static files to `dist/`.
@@ -33,7 +41,7 @@ Use [site.ts](src/content/site.ts) for the introduction, profile links, contact 
 
 ## Firebase Hosting after approval
 
-After separate merge and release approval, the owner can publish from the repository root on macOS with Node 24 and an authenticated Firebase CLI. The last command replaces the live site at <https://portfolio-suraj-singh.web.app/>.
+After separate release approval, the owner can publish from the repository root on macOS with Node 24 and an authenticated Firebase CLI. The last command replaces the live site at <https://portfolio-suraj-singh.web.app/>.
 
 ```sh
 git switch main

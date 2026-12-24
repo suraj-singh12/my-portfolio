@@ -1,4 +1,31 @@
-# Dev · Awaiting final acceptance
+# Main · Editorial refinement
+
+Reviewed source [`86ad443`](https://github.com/suraj-singh12/my-portfolio/commit/86ad443c134222340ea6b288747a38ed1f0a1699) advanced `main` from `0f13a24` through the approved `dev` work. The editorial comparison starts at `ee53f27`. The follow-up handoff changes documentation only. Match the full `main` hash in the handoff before running Mac checks.
+
+**Publication pending.** No deployment, workflow dispatch, DNS or hosting change. [Legacy source](https://github.com/suraj-singh12/my-portfolio/tree/release/legacy-main) remains at `a0ff087f7d88080882ed99d9fbf87d4579982de8`. Confirm the live version in release history before any [rollback](DEPLOYMENT.md#firebase-rollback).
+
+## Editorial review
+
+The four primary pages went from 1,675 to 1,206 words in the rendered HTML bodies, including navigation and captions. Each project has a short summary and a Project role line in its study. All four sharing images were refreshed. The reviewed styles, scripts, artwork, links, dates and retry table matched the previous candidate.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Builds | Pass | Node 24.22.3. Root, Pages subpath and Firebase URL builds each produced five documents, 125 internal references and zero diagnostics. A clean install and preview of the landed source reproduced the reviewed root build byte for byte. |
+| Layout | Pass | Linux Chromium 156.0.8078.79. Five pages at 18 widths from 320 to 1920 px, both themes and bases. No overflow. Root also passed at 200% zoom in a 1280 px window. Reviewed phone and desktop screenshots. |
+| Accessibility and navigation | Pass within scope | 40 axe scans at 390 and 1440 px found no violations. Checked 328 keyboard stops, skip link, study navigation, reduced motion, appearance persistence and blocked storage. Touch was emulated. Mountain navigation and recovery from a missing URL worked with scripts off. |
+| Sharing and privacy | Pass within scope | Root and subpath canonicals, structured data, robots, sitemap, four 1200 × 630 previews, 404 status, approved links, notices and personal exclusions checked. No external resources requested. |
+| Product evidence | Reviewed | Owner brief and recorded release evidence support the [project descriptions](CONTENT.md). Edge is in development. Android Rescue Local 3.1.0 is released. GNSS 2.0.0 is a software-qualified pre-release. Physical acceptance remains open. |
+
+## Before publication
+
+1. Recheck the nine destinations and current product documentation and releases. Cloud restrictions prevented fresh live checks. Confirm that the SentriFace page is serving the intended content.
+2. Obtain [image and social reuse approval](CONTENT.md#publication-decisions). Keep the portrait, personal email and CV excluded.
+3. Run [native Safari, Brave and mobile Lighthouse on Mac](PERFORMANCE.md) against the final revision. Retain all 12 samples. No Mac was available here.
+4. Obtain separate authorization for a specific release and target. Record the actual release under [operating procedures](OPERATIONS.md).
+
+---
+
+# Historical review · ee53f27
 
 The starting point was the clean local `dev` commit `12d2eec79d51bd350e4e6e394b5f2cd5e0a3f918`. The acceptance candidate is the commit containing this update. Match `git rev-parse HEAD` against the delivered full revision before testing. Remote main remained at `0f13a24`. No push, merge, deployment, DNS or hosting change was made.
 

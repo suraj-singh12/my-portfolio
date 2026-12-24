@@ -1,6 +1,6 @@
 # Delivery and rollback
 
-Keep the candidate on `dev` until accepted. After an approved merge, complete the [documentation review](OPERATIONS.md) and obtain separate permission for the specific release.
+The editorial update is on `main`. Check [current qualification and approvals](STATE.md) before any release. Publication requires separate permission for the revision and destination.
 
 The [P4 review](QUALIFICATION.md) leaves publication pending. The owner requested `release/legacy-main` as a snapshot of remote `main` at `a0ff087`. It preserves the earlier source without verifying the deployed build. The following operations are for a future owner-approved release.
 
