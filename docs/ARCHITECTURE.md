@@ -5,7 +5,7 @@ Astro 7 generates independent HTML documents. TypeScript is strict. CSS handles 
 | Location | Responsibility |
 | --- | --- |
 | `astro.config.mjs` | Derive the origin and base path from one absolute SITE_URL |
-| `src/content/site.ts` | Person, about, employer, dates, contact links, URL helpers and numbering |
+| `src/content/site.ts` | Person, about, employer, dates, profile and résumé links, new-tab attributes, URL helpers and numbering |
 | `src/content/projects.ts` | Ordered project records, images, release status, decisions, introduction, project role, outcome, preview descriptions and public links |
 | `src/layouts/Page.astro` | HTML shell, fonts, navigation, footer, sharing data and JSON-LD |
 | `src/pages/index.astro` | Home, introduction and approved experience with semantic dates |
@@ -50,6 +50,7 @@ mindmap
       Metadata, sitemap and robots
     External links
       LinkedIn and GitHub
+      Google Drive résumé viewer
       Public product page
       Public release and test records
     Review

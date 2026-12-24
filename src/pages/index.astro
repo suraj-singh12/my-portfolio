@@ -4,7 +4,7 @@ import Range from '../components/Range.astro';
 import Icon from '../components/Icon.astro';
 import Work from '../components/Work.astro';
 import Approach from '../components/Approach.astro';
-import { person } from '../content/site';
+import { person, newTab } from '../content/site';
 const { employer, previousRole, roles } = person.experience;
 const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const dateLabel = (value: string) => month.format(new Date(value + '-01T00:00:00Z'));
@@ -24,9 +24,14 @@ const dateLabel = (value: string) => month.format(new Date(value + '-01T00:00:00
           <a class="button" href="#work">
             View work <Icon name="down" />
           </a>
-          <a class="link" href={person.linkedin}>
-            LinkedIn <Icon size={17} />
-          </a>
+          <span class="profiles">
+            <a class="link" href={person.linkedin} {...newTab}>
+              LinkedIn <Icon size={17} />
+            </a>
+            <a class="link" href={person.resume} {...newTab}>
+              View résumé <Icon size={17} />
+            </a>
+          </span>
         </div>
       </div>
       <div class="illustration">
@@ -105,6 +110,12 @@ const dateLabel = (value: string) => month.format(new Date(value + '-01T00:00:00
   }
   .actions {
     margin-top: 28px;
+    row-gap: 6px;
+  }
+  .profiles {
+    display: flex;
+    column-gap: inherit;
+    flex-wrap: wrap;
   }
   .illustration {
     width: 109%;
@@ -161,7 +172,7 @@ const dateLabel = (value: string) => month.format(new Date(value + '-01T00:00:00
     }
     .actions {
       margin-top: 24px;
-      gap: 22px;
+      column-gap: 22px;
     }
   }
   @media (max-width: 730px) {

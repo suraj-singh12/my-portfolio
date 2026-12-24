@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../../content/site';
 import { Image, getImage } from 'astro:assets';
 import type { Project } from '../../content/projects';
 import compact from '../../assets/rescue-compact.webp';
@@ -68,10 +69,10 @@ const small =
       {caption}
       {art === 'transfer' && (
         <>
-          <a class="full compact" href={compact.src}>
+          <a class="full compact" href={compact.src} {...newTab}>
             View full size
           </a>
-          <a class="full wide" href={image.src}>
+          <a class="full wide" href={image.src} {...newTab}>
             View full size
           </a>
         </>

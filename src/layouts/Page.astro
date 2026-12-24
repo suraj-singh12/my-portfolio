@@ -1,5 +1,5 @@
 ---
-import { person, local, study } from '../content/site';
+import { person, local, study, newTab } from '../content/site';
 import type { Project } from '../content/projects';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
@@ -134,10 +134,10 @@ const graph = {
           </p>
         </div>
         <div class="actions">
-          <a class="button" href={person.linkedin}>
+          <a class="button" href={person.linkedin} {...newTab}>
             Connect on LinkedIn <Icon />
           </a>
-          <a class="link" href={person.github}>
+          <a class="link" href={person.github} {...newTab}>
             GitHub <Icon />
           </a>
         </div>

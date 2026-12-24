@@ -2,7 +2,7 @@
 
 A static Astro portfolio for Suraj Singh. The mountain links to three case studies. The rest of the homepage covers engineering decisions, independent projects, previous experience and contact. Use the sun or moon in the header to change appearance. With scripts disabled the site follows the system theme and every link still works.
 
-**Status** · The editorial update is on `main`. Publication is pending. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
+**Status** · The approved content and résumé link are on `main`. Publication is pending. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
 
 ## Run locally
 
@@ -37,7 +37,7 @@ The default canonical target is the **proposed** custom domain. No domain or pub
 
 ## Edit the portfolio
 
-Use [site.ts](src/content/site.ts) for the introduction, profile links, contact text and experience. Use [projects.ts](src/content/projects.ts) for the gallery, project status and case summaries. See [the content guide](docs/CONTENT.md) before changing sources, screenshots or personal details.
+Use [site.ts](src/content/site.ts) for the introduction, profile links, contact text and experience. Replace the [résumé viewer link](docs/CONTENT.md#résumé-and-link-behavior) in `person.resume`. Use [projects.ts](src/content/projects.ts) for the gallery, project status and case summaries. See [the content guide](docs/CONTENT.md) before changing sources, screenshots or personal details.
 
 ## Firebase Hosting after approval
 

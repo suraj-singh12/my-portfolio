@@ -17,9 +17,11 @@ export const person = {
     'From product design and architecture through implementation review, testing and release, I focus on how software handles interruptions.',
   ],
   github: 'https://github.com/suraj-singh12',
+  resume: 'https://drive.google.com/file/d/1eCiCNGHtatlBOFB6V7eOePNzCRSHa6ui/view',
   linkedin: 'https://www.linkedin.com/in/suraj-singh-5092/',
 };
 
+export const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const;
 export const local = (path = '') => import.meta.env.BASE_URL.replace(/\/?$/, '/') + path;
 export const study = (slug: string) => local('work/' + slug + '/');
 export const number = (index: number) => String(index + 1).padStart(2, '0');

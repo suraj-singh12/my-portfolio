@@ -3,7 +3,7 @@ import Page from './Page.astro';
 import Icon from '../components/Icon.astro';
 import Opening from '../components/studies/Opening.astro';
 import { projects, type Project } from '../content/projects';
-import { local, number, study } from '../content/site';
+import { local, number, study, newTab } from '../content/site';
 import '../styles/studies.css';
 
 interface Props {
@@ -42,11 +42,11 @@ const { outcome, release, url } = project;
           <p>{outcome.limits}</p>
           <div class="actions">
             {release && (
-              <a class="button" href={url + '/releases/tag/' + release}>
+              <a class="button" href={url + '/releases/tag/' + release} {...newTab}>
                 View {release} <Icon />
               </a>
             )}
-            <a class={release ? 'link' : 'button'} href={url}>
+            <a class={release ? 'link' : 'button'} href={url} {...newTab}>
               {project.action} <Icon />
             </a>
           </div>

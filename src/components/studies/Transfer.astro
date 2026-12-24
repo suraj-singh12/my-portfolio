@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../../content/site';
 import type { Project } from '../../content/projects';
 import selection from '../../assets/selection.png';
 import receipt from '../../assets/receipt.png';
@@ -25,7 +26,7 @@ const checks = [
   </div>
   <figure class="pair">
     <div>
-      <a class="detail" href={selection.src}>
+      <a class="detail" href={selection.src} {...newTab}>
         <img
           src={selection.src}
           width={selection.width}
@@ -41,7 +42,7 @@ const checks = [
       </p>
     </div>
     <div>
-      <a class="detail" href={receipt.src}>
+      <a class="detail" href={receipt.src} {...newTab}>
         <img
           src={receipt.src}
           width={receipt.width}
@@ -106,7 +107,7 @@ const checks = [
     offered only files 2 and 3. Both started from the beginning. All three files matched
     their originals byte for byte in the simulator.
   </p>
-  <a href={project.url + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md'} class="link citation">
+  <a href={project.url + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md'} class="link citation" {...newTab}>
     Simulator test results <Icon size={16} />
   </a>
 </section>

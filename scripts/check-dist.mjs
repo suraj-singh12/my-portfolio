@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { person } from '../src/content/site.ts';
 
 // Check the actual emitted paths, including directory indexes and fragment links.
 const root = new URL('../dist/', import.meta.url);
@@ -22,14 +23,19 @@ const contacts = ['https://www.linkedin.com/in/suraj-singh-5092/', 'https://gith
 const [linkedin, github] = contacts;
 const rescue = github + '/android-rescue-bridge';
 const gnss = github + '/gnss-android-tracking';
+const { resume } = person;
+assert.match(resume, /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/, 'Use a Drive viewer URL');
 const destinations = new Set([
-  linkedin, github, 'https://sentriface.in/',
+  linkedin, github, resume, 'https://sentriface.in/',
   rescue, rescue + '/releases/tag/v3.1.0',
   rescue + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md',
   gnss, gnss + '/releases/tag/v2.0.0', gnss + '/blob/main/docs/architecture.md',
 ]);
 const hero = read('index.html').match(/<section class="hero"[^>]*>(.*?)<\/section>/s)[1];
-assert(hero.includes('href="' + contacts[0] + '"'), 'Missing approved LinkedIn profile in hero');
+const actions = [...hero.matchAll(/<a\b[^>]* href="([^"]+)"[^>]*>\s*([^<]*)/g)];
+assert.deepEqual(actions.slice(0, 3).map((link) => link[1]), ['#work', linkedin, resume], 'Hero actions');
+assert.equal(actions[2][2].trim(), 'View résumé', 'Résumé link text');
+const seen = new Set();
 let checks = 0;
 for (const file of html) {
   const page = read(file);
@@ -37,6 +43,28 @@ for (const file of html) {
   const links = [...footer.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(links.filter((href) => !href.startsWith('#')), contacts, file + ' contacts');
   const url = new URL(file.replace(/index\.html$/, ''), site);
+  let imageLinks = 0;
+  let resumeLinks = 0;
+  for (const [anchor] of page.matchAll(/<a\b[^>]*>/g)) {
+    const href = anchor.match(/ href="([^"]+)"/)?.[1];
+    assert(href, file + ' missing anchor destination');
+    const dest = new URL(href, url);
+    const external = dest.origin !== site.origin;
+    const image = /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(dest.pathname);
+    const label = file + ' → ' + href;
+    if (external) seen.add(href);
+    if (image) imageLinks++;
+    if (href === resume) resumeLinks++;
+    if (external || image) {
+      assert(anchor.includes(' target="_blank"'), label + ' should open in a new tab');
+      assert(anchor.includes(' rel="noopener noreferrer"'), label + ' missing link protection');
+      assert(!/\sdownload\b/.test(anchor), label + ' should open for viewing');
+    } else {
+      assert(!/\starget=/.test(anchor), label + ' should stay in this tab');
+    }
+  }
+  assert.equal(imageLinks, file === 'work/android-rescue/index.html' ? 4 : 0, file + ' full-size images');
+  assert.equal(resumeLinks, file === 'index.html' ? 1 : 0, file + ' résumé');
   assert.equal((page.match(/<h1(?: |>|\n)/g) || []).length, 1, file);
   if (file === '404.html') {
     assert(page.includes('content="noindex"'));
@@ -85,6 +113,7 @@ for (const file of html) {
     checks++;
   }
 }
+assert.deepEqual(seen, destinations, 'External links should match all approved destinations');
 console.log(
   html.length + ' documents, ' + checks + ' internal references, only the appearance script and inline styles.',
 );

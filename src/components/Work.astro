@@ -1,6 +1,6 @@
 ---
 import { projects } from '../content/projects';
-import { study, number } from '../content/site';
+import { study, number, newTab } from '../content/site';
 import Artwork from './Artwork.astro';
 import Icon from './Icon.astro';
 const released = projects.find((project) => project.slug === 'android-rescue');
@@ -10,7 +10,7 @@ const released = projects.find((project) => project.slug === 'android-rescue');
   <div class="bar">
     <h2 id="selected">Selected work</h2>
     {released?.release && (
-      <a class="release link" href={released.url + '/releases/tag/' + released.release}>
+      <a class="release link" href={released.url + '/releases/tag/' + released.release} {...newTab}>
         <span>Released</span>
         {released.name} Local {released.release}
         <Icon size={16} />

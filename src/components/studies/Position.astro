@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../../content/site';
 import type { Project } from '../../content/projects';
 import fresh from '../../assets/fresh.png';
 import stale from '../../assets/stale.png';
@@ -74,7 +75,7 @@ const flow = [
     <strong>If a receipt is lost,</strong> Android resends the position.
     Command detects the duplicate and returns a receipt without adding a second point.
   </p>
-  <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation">
+  <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation" {...newTab}>
     Architecture notes <Icon size={16} />
   </a>
 </section>
