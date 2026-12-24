@@ -2,6 +2,10 @@
 
 Suraj’s brief supplies the first-person perspective and describes his contributions. The role is a personal positioning statement. Do not infer employers, dates, audience size, qualifications or exclusive authorship. The engineering judgments are editorial summaries of the described work. Recheck all release labels before publication.
 
+## Release check · 24 December 2026
+
+The checked-in GNSS case study names 2.0.0. A [newer pre-release](https://github.com/suraj-singh12/gnss-android-tracking/releases/tag/v2.1.0) exists. Keep the historical label scoped to the study until the [editorial decision](STATE.md). Physical acceptance remains separate.
+
 ## Editorial evidence
 
 - The owner supplied the introduction and approved project scope. Keep each homepage summary short. Use the engineering decisions for trade-offs and the studies for evidence. “Project role” describes responsibilities. About connects the three problems with design, architecture, review, testing and release.
