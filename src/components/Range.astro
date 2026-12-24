@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import mountain from '../assets/range.png';
+import { projects } from '../content/projects';
+import { number, study } from '../content/site';
+const route =
+  'M66 798 Q83 738 132 743 T207 716 L267 662 Q284 642 337 648 T383 620 Q342 603 395 575 T466 540 L491 511 Q503 491 543 489 L614 437 Q661 393 657 355 T718 298 L778 270 Q813 266 830 232 L847 201 901 174 947 119';
+---
+
+<div class="range" role="group" aria-label="Project route">
+  <Image
+    src={mountain}
+    widths={[450, 720, 960, 1200, 1536]}
+    sizes="(max-width: 730px) 95vw, (min-width: 1500px) 792px, 55vw"
+    quality={86}
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+    alt=""
+  />
+  {projects.slice(0, 3).map((p, i) => (
+    <a href={study(p.slug)}>
+      <span class="pin"></span>
+      <span class="name">
+        <b>{number(i)}</b>
+        {p.name}
+      </span>
+    </a>
+  ))}
+  <svg aria-hidden="true" viewBox="0 0 1536 1024">
+    <g stroke="currentColor" stroke-opacity=".5" stroke-width="2">
+      <path d="M220 286h24m-12-12v24M556 105h24m-12-12v24M1440 170h24m-12-12v24M1398 807h24m-12-12v24M1078 939h24m-12-12v24" />
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d={route} stroke="white" stroke-opacity=".8" stroke-width="8" />
+      <path class="trail" d={route} stroke="var(--accent)" stroke-dasharray="11 10" stroke-width="5" />
+    </g>
+  </svg>
+</div>
+<style>
+  .range {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+    background: var(--paper);
+    aspect-ratio: 3/2;
+  }
+  img,
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  img {
+    mix-blend-mode: multiply;
+    filter: brightness(1.012);
+    mask-image:
+      linear-gradient(to right, transparent, #000 10%, #000 94%, transparent),
+      linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
+  svg {
+    pointer-events: none;
+  }
+  a {
+    z-index: 1;
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    --length: clamp(26px, 2.7vw, 44px);
+  }
+  /* Anchor labels to the actual points on the 1536 × 1024 illustration. */
+  a:nth-of-type(1) {
+    left: 17.38%;
+    top: 64.65%;
+  }
+  a:nth-of-type(2) {
+    left: 39.98%;
+    top: 42.68%;
+  }
+  a:nth-of-type(3) {
+    left: 61.65%;
+    top: 11.62%;
+    --length: 21px;
+  }
+  a::before {
+    content: '';
+    position: absolute;
+    width: 44px;
+    bottom: 50%;
+    height: var(--length);
+  }
+  .pin {
+    width: 15px;
+    height: 15px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1.5px var(--ink),
+      0 0 0 4px #ffffff66;
+    border: 2px solid var(--paper);
+  }
+  .pin::before {
+    content: '';
+    position: absolute;
+    bottom: calc(50% + 8px);
+    width: 1px;
+    left: 50%;
+    height: calc(var(--length) - 8px);
+    background: var(--ink);
+    box-shadow: 1px 0 #fffe;
+  }
+  .name {
+    position: absolute;
+    bottom: calc(50% + var(--length));
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    border: 1px solid #1b1b193b;
+    border-radius: 5px;
+    padding: 4px 10px 4px 4px;
+    box-shadow: 0 2px 4px #1b1b1910;
+    white-space: nowrap;
+    font: 550 14px/1.1 var(--sans);
+    letter-spacing: -0.02em;
+  }
+  b {
+    font: 500 12px/1 var(--mono);
+    padding: 6px 5px;
+    background: var(--ink);
+    color: white;
+    border-radius: 3px;
+  }
+  /* Make the visible annotation as easy to tap as its 44px pin link. */
+  .name::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    height: 44px;
+  }
+  a:first-of-type .pin::before {
+    bottom: auto;
+    top: calc(50% + 8px);
+  }
+  a:first-of-type::before {
+    bottom: auto;
+    top: 50%;
+  }
+  a:first-of-type .name {
+    left: 8px;
+    right: auto;
+    top: calc(50% + var(--length));
+    bottom: auto;
+  }
+  a:last-of-type .name {
+    right: 0;
+  }
+  a:is(:focus-visible, :active) .name {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  a:is(:focus-visible, :active) .pin {
+    box-shadow:
+      0 0 0 2px var(--ink),
+      0 0 0 9px #f4481755;
+  }
+  @media (hover: hover) {
+    a:hover .name {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    a:hover .pin {
+      box-shadow:
+        0 0 0 2px var(--ink),
+        0 0 0 9px #f4481755;
+    }
+  }
+  @media (max-width: 1100px) {
+    .name {
+      font-size: 13px;
+      gap: 6px;
+      padding: 3px 7px 3px 3px;
+    }
+    b {
+      font-size: 11px;
+      padding: 5px 4px;
+    }
+    a {
+      --length: 20px;
+    }
+    a:last-of-type {
+      --length: 17px;
+    }
+    a:last-of-type .name {
+      right: -15px;
+    }
+  }
+  @media (max-width: 730px) {
+    a:nth-of-type(2) .name {
+      right: 5px;
+    }
+    a:first-of-type .name {
+      left: -10px;
+    }
+  }
+  @media (max-width: 350px) {
+    .name {
+      font-size: 12px;
+    }
+    a:nth-of-type(2) .name {
+      right: 0;
+    }
+    a:last-of-type .name {
+      right: -22px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .name,
+    .pin {
+      transition:
+        background-color var(--feedback),
+        color var(--feedback),
+        box-shadow var(--feedback);
+    }
+    a:is(:hover, :focus-visible) ~ svg .trail {
+      animation: travel 0.85s ease-out;
+    }
+    @keyframes travel {
+      to {
+        stroke-dashoffset: -63;
+      }
+    }
+  }
+</style>

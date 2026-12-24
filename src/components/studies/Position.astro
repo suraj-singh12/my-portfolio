@@ -1,0 +1,279 @@
+---
+import type { Project } from '../../content/projects';
+import fresh from '../../assets/fresh.png';
+import stale from '../../assets/stale.png';
+import Icon from '../Icon.astro';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const flow = [
+  ['Save', 'Android records the fix locally, even when Command is out of reach.'],
+  ['Send', 'Back on local Wi-Fi, the phone sends the pending observation.'],
+  ['Store', 'Command commits it to SQLite before sending a receipt.'],
+  ['Confirm', 'The phone can now mark the observation as delivered.'],
+];
+---
+
+<section class="compare">
+  <div>
+    <h2>A fresh fix on a disconnected phone</h2>
+    <p>
+      Satellite reception and Wi-Fi tell two different stories. In the first example the phone has a
+      recent fix. In the second, its last fix is already stale. In both, one observation is still waiting
+      for delivery.
+    </p>
+    <p>
+      Teams save maps and terrain on the laptop before going offline. When a phone falls out of range,
+      Command keeps its last known position visible and marks it as old.
+    </p>
+  </div>
+  <figure>
+    <div class="screens">
+      <img
+        src={fresh.src}
+        width="244"
+        height="221"
+        alt="Fresh fix, one second old. Command unreachable. One on phone, zero delivered."
+        loading="lazy"
+      />
+      <img
+        src={stale.src}
+        width="244"
+        height="221"
+        alt="Stale fix, 42 seconds old. Command unreachable. One on phone, zero delivered."
+        loading="lazy"
+      />
+    </div>
+    <figcaption>
+      Android interface tests · Cropped day and night examples from the public comparison. These are test
+      values.
+    </figcaption>
+  </figure>
+</section>
+<section class="feature">
+  <div class="label">Sync sequence · One observation</div>
+  <h2>When does a fix count as delivered?</h2>
+  <div class="sequence">
+    <div class="lanes" aria-hidden="true">
+      <span>Android</span>
+      <span>Command</span>
+    </div>
+    <ol>
+      {flow.map(([verb, text], i) => (
+        <li>
+          <div class:list={['signal', 'step' + i]} aria-hidden="true">
+            <i></i>
+          </div>
+          <div>
+            <h3>{verb}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="retry">
+    <strong>What if the receipt is lost?</strong> Android sends the observation again. Command recognizes
+    the duplicate and returns a receipt without adding another point to the track.
+  </p>
+  <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation">
+    Read the architecture notes <Icon size={16} />
+  </a>
+</section>
+<section class="decisions">
+  <div>
+    <h2>Would you draw that line?</h2>
+    <p>
+      Two good fixes can still be a bad measure of travel. Someone might have doubled back between them.
+      Command checks quality and timing before including a fix in the track. A gap adds no straight-line
+      distance. Saved recordings let the team revisit the history.
+    </p>
+  </div>
+  <div>
+    <h2>Has someone seen the SOS?</h2>
+    <p>
+      A receipt tells the phone that the laptop stored the SOS. The alert stays open until an operator
+      acknowledges it. An enrolled phone can then show the sender that a person has responded.
+    </p>
+  </div>
+</section>
+<style>
+  .compare,
+  .decisions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+  .compare {
+    align-items: center;
+  }
+  .screens {
+    display: flex;
+    justify-content: center;
+    gap: 4%;
+  }
+  img {
+    width: 48%;
+    max-width: 244px;
+    border-radius: 8px;
+    align-self: start;
+  }
+  .feature {
+    background: #132e29;
+    border-radius: var(--radius);
+    padding: clamp(32px, 5vw, 68px) 7%;
+    color: var(--paper);
+  }
+  .feature .label {
+    color: #ff996b;
+  }
+  .feature p {
+    color: #dae5df;
+  }
+  .feature h2 {
+    max-width: 23ch;
+  }
+  .sequence {
+    margin: 42px 0 32px;
+  }
+  .lanes {
+    display: flex;
+    justify-content: space-between;
+    width: 41%;
+    font: 500 15px var(--mono);
+  }
+  ol {
+    padding: 0;
+    margin: 14px 0 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 41% 1fr;
+    align-items: stretch;
+    gap: 8%;
+    position: relative;
+  }
+  li > div + div {
+    padding: 17px 0;
+  }
+  .feature li p {
+    margin-top: 5px;
+    font-size: 17px;
+  }
+  .feature h3 {
+    font-size: 30px;
+  }
+  .signal {
+    margin: 0 42px 0 32px;
+    border-inline: 1px dashed #85a79b;
+    display: flex;
+    align-items: center;
+  }
+  .signal i {
+    display: block;
+    position: relative;
+    width: 100%;
+  }
+  .signal i:before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    background: #ff8356;
+    border-radius: 100%;
+    box-shadow: 0 0 0 5px #344e46;
+  }
+  .step1 i,
+  .step3 i {
+    height: 2px;
+    background: #ff8356;
+  }
+  .step1 i:after,
+  .step3 i:after {
+    content: '';
+    position: absolute;
+    right: 2px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #ff8356;
+    border-right: 2px solid #ff8356;
+    transform: rotate(45deg);
+  }
+  .step2 i,
+  .step3 i {
+    transform: rotate(180deg);
+  }
+  .retry {
+    border-top: 1px solid #547069;
+    padding-top: 26px;
+  }
+  .feature a:hover {
+    color: #ff996b;
+  }
+  .feature a:focus-visible {
+    outline-color: #ff996b;
+  }
+  .decisions h2 {
+    font-size: clamp(32px, 3vw, 45px);
+  }
+  @media (max-width: 950px) {
+    .compare {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .compare figure {
+      max-width: 510px;
+      margin: auto;
+    }
+  }
+  @media (max-width: 760px) {
+    .decisions {
+      grid-template-columns: 1fr;
+    }
+    .feature {
+      padding: 30px 6%;
+    }
+    .sequence {
+      margin: 28px 0 24px;
+    }
+    .lanes {
+      width: 100%;
+      font-size: 14px;
+    }
+    li {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      border-inline: 1px dashed #85a79b;
+      margin: 0 5%;
+    }
+    .signal {
+      margin: 17px 0 0;
+      border: 0;
+    }
+    li > div + div {
+      padding: 19px 8% 14px;
+    }
+    .feature li p {
+      font-size: 16px;
+    }
+    .feature h3 {
+      font-size: 26px;
+    }
+  }
+  @media (max-width: 520px) {
+    .screens {
+      display: grid;
+      gap: 14px;
+    }
+    img {
+      width: 100%;
+    }
+  }
+</style>

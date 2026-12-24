@@ -1,0 +1,231 @@
+---
+import type { Project } from '../../content/projects';
+import selection from '../../assets/selection.png';
+import receipt from '../../assets/receipt.png';
+import Icon from '../Icon.astro';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const checks = [
+  ['File 1', 'Confirmed', 'Kept'],
+  ['File 2', 'Interrupted', 'Sent again'],
+  ['File 3', 'Waiting', 'Sent'],
+];
+---
+
+<section>
+  <div class="split">
+    <h2>From phone to Mac</h2>
+    <p>
+      Start with a phone you own or have permission to use. Unlock it and authorize the Mac over USB or
+      pair over local Wi-Fi. Android controls which files are accessible. Local can’t recover deleted
+      files or get past a screen lock.
+    </p>
+  </div>
+  <figure class="pair">
+    <div>
+      <a class="detail" href={selection.src}>
+        <img
+          src={selection.src}
+          width={selection.width}
+          height={selection.height}
+          loading="lazy"
+          alt="Enlarge the selection. Field notes and Route plan selected. Equipment list left out."
+        />
+      </a>
+      <h3>Choose what to save</h3>
+      <p>
+        Quick Rescue groups files by category. Files lets you pick individual items. Review the
+        destination and exclusions before copying. If the scan stopped early, you have to acknowledge the
+        gaps.
+      </p>
+    </div>
+    <div>
+      <a class="detail" href={receipt.src}>
+        <img
+          src={receipt.src}
+          width={receipt.width}
+          height={receipt.height}
+          loading="lazy"
+          alt="Enlarge the receipt. Two files saved, both checked on the Mac and matched against the phone."
+        />
+      </a>
+      <h3>Read the receipt</h3>
+      <p>
+        The Mac records a SHA-256 digest for each saved file. Comparing it with the phone is a separate
+        check for eligible files on supported phones. Here both files passed. After a disconnect,{' '}
+        <strong>Resume copy</strong> rechecks receipts and restarts incomplete files from the beginning.
+      </p>
+    </div>
+    <figcaption>
+      Selection and verification details from two public simulator captures. All file data is synthetic.
+      Select either image to enlarge it.
+    </figcaption>
+  </figure>
+</section>
+<section class="feature">
+  <div class="label">Mac to phone · Simulator test</div>
+  <h2>The connection drops on file two.</h2>
+  <p>
+    Share sends files and folders back without overwriting existing phone files. In a three-file test,
+    the simulator cut the connection during the second send. What should happen to the first file?
+  </p>
+  <table>
+    <caption>Documented send test · Three synthetic files</caption>
+    <thead>
+      <tr>
+        <th scope="col">Item</th>
+        <th scope="col">Link lost</th>
+        <th scope="col">Reconnected</th>
+      </tr>
+    </thead>
+    <tbody>
+      {checks.map(([file, before, after], i) => (
+        <tr>
+          <th scope="row">{file}</th>
+          <td class:list={{ break: i === 1 }}>{before}</td>
+          <td>
+            <svg
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 10 5 5 9-10" />
+            </svg>
+            {after}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    Once Local verified the same phone, <strong>Retry remaining</strong> offered just the last two files.
+    Each started from the beginning. All three matched byte for byte in the simulator. Restarting a whole
+    file costs time, but makes it clear what still needs checking.
+  </p>
+  <a href={project.url + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md'} class="link citation">
+    Read the acceptance record <Icon size={16} />
+  </a>
+</section>
+<section class="split">
+  <h2>A retry that seemed to do nothing</h2>
+  <div>
+    <p>
+      Testing caught a narrow window after reconnection. The service had verified the phone and enabled
+      retry, but a late connection update could still dismiss the review just as someone opened it.
+    </p>
+    <p>
+      The fix keeps the review open if the connection is the same. The regression test deliberately
+      delays that update to reproduce the timing.
+    </p>
+  </div>
+</section>
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5%;
+    row-gap: 24px;
+    margin-top: 40px;
+  }
+  .detail {
+    display: block;
+    cursor: zoom-in;
+    border-radius: 10px;
+  }
+  .detail:hover img {
+    border-color: var(--muted);
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 2.54;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 28px;
+  }
+  .pair figcaption {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .feature {
+    background: #e1ece6;
+    border-radius: var(--radius);
+    padding: clamp(34px, 5vw, 66px) 7%;
+    color: var(--pine);
+  }
+  .feature p {
+    max-width: 66ch;
+    color: #2d473e;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 32px 0;
+    text-align: left;
+    font-size: clamp(16px, 1.4vw, 21px);
+  }
+  caption {
+    text-align: left;
+    font-size: 14px;
+    color: #445d53;
+    caption-side: bottom;
+    padding-top: 12px;
+  }
+  th,
+  td {
+    padding: 14px 0;
+    border-bottom: 1px solid #b0c8bc;
+    font-weight: 500;
+  }
+  thead th {
+    font-weight: 650;
+  }
+  tbody th {
+    width: 23%;
+    font-family: var(--mono);
+    font-size: 0.88em;
+  }
+  .break {
+    color: #a23311;
+  }
+  td svg {
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  @media (max-width: 760px) {
+    .pair {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+    img {
+      margin-bottom: 20px;
+    }
+    .feature {
+      padding: 28px 5%;
+    }
+    table {
+      font-size: clamp(14px, 3.9vw, 17px);
+      margin: 20px 0;
+    }
+    th,
+    td {
+      padding: 10px 4px 10px 0;
+    }
+    td svg {
+      display: none;
+    }
+    tbody th {
+      width: 20%;
+    }
+    table th {
+      text-wrap: balance;
+    }
+  }
+</style>

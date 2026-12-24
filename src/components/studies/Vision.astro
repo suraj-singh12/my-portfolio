@@ -1,0 +1,183 @@
+---
+const stages = [
+  [
+    'The collection',
+    'The photographs stay on the reviewer’s computer, including faces in the background.',
+  ],
+  [
+    'A possible match',
+    'A visual resemblance can narrow a large set of photographs to a few worth checking.',
+  ],
+  [
+    'A human decision',
+    'The reviewer looks at the scene, considers the context and can reject the suggestion.',
+  ],
+];
+---
+
+<section class="feature">
+  <div class="split">
+    <h2>What does a match mean?</h2>
+    <p>
+      Imagine looking for one person in a stack of group photographs. A familiar profile catches your
+      eye, but the picture is grainy and the face is partly hidden. How much would you want the software
+      to decide for you?
+    </p>
+  </div>
+  <figure>
+    <div class="label">Offline review · Concept</div>
+    <ol>
+      {stages.map(([heading, body], i) => (
+        <li>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 158 100"
+            width="158"
+            height="100"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            {i === 0 && (
+              <>
+                <rect
+                  x="36"
+                  y="20"
+                  width="86"
+                  height="62"
+                  rx="2"
+                  transform="rotate(-13 79 51)"
+                  fill="var(--paper)"
+                />
+                <rect
+                  x="36"
+                  y="20"
+                  width="86"
+                  height="62"
+                  rx="2"
+                  transform="rotate(9 79 51)"
+                  fill="var(--paper)"
+                />
+                <rect x="36" y="20" width="86" height="62" rx="2" fill="var(--paper)" />
+                <path d="M43 27h72v44H43zM43 63l21-21 20 20 13-11 18 16M74 52l8-8 10 10" />
+                <circle cx="102" cy="38" r="6" fill="var(--accent)" stroke="none" />
+              </>
+            )}
+            {i === 1 && (
+              <>
+                {[34, 79, 124].map((x, j) => (
+                  <g transform={'translate(' + x + ' 47)'} opacity={j === 1 ? 1 : 0.52}>
+                    <ellipse cy="-5" rx="10" ry="12" />
+                    <path d="M-18 24c0-20 36-20 36 0z" />
+                  </g>
+                ))}
+                <path
+                  stroke="var(--accent)"
+                  stroke-width="2.5"
+                  d="M54 32V20h12m26 0h12v12m0 35v12H92m-26 0H54V67"
+                />
+              </>
+            )}
+            {i === 2 && (
+              <>
+                <path d="M21 51Q79-11 137 51Q79 113 21 51ZM79 6v10m-33-1 6 8m54 0 6-8" />
+                <circle cx="79" cy="51" r="23" />
+                <circle cx="79" cy="51" r="12" fill="var(--accent)" stroke="none" />
+                <circle cx="85" cy="45" r="4" fill="var(--paper)" stroke="none" />
+              </>
+            )}
+          </svg>
+          <div>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </figure>
+</section>
+<section class="split">
+  <h2>The words on the screen matter.</h2>
+  <div>
+    <p>
+      I’d use a prompt like “Review this photo.” Saying “person identified” would turn a suggestion into
+      a conclusion. That small wording choice captures where I want the software’s responsibility to end.
+    </p>
+    <p>
+      Keeping the work local also puts a limit on what I can ask of the desktop. The same machine has to
+      compare faces and let someone inspect a photo. I’d rather wait a little longer for suggestions than
+      lose the ability to move through the photographs.
+    </p>
+  </div>
+</section>
+<style>
+  figure {
+    margin-top: 40px;
+    padding: clamp(26px, 4vw, 52px);
+    background: var(--tint);
+    border-radius: var(--radius);
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    gap: 5%;
+  }
+  li {
+    position: relative;
+  }
+  li:not(:last-child):after {
+    position: absolute;
+    content: '';
+    left: 78%;
+    width: 61%;
+    top: 50px;
+    border-top: 1px dashed #88877e;
+  }
+  svg {
+    display: block;
+    margin: 0 auto 28px;
+    width: 55%;
+    max-width: 158px;
+  }
+  li h3 {
+    font-size: clamp(24px, 2.25vw, 33px);
+  }
+  li p {
+    font-size: clamp(16px, 1.2vw, 18px);
+    line-height: 1.55;
+  }
+  @media (max-width: 760px) {
+    figure {
+      padding: 26px 6%;
+      margin-top: 28px;
+    }
+    ol {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 24% 1fr;
+      gap: 5%;
+    }
+    li:not(:last-child):after {
+      display: none;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      margin: 0;
+    }
+    li h3 {
+      text-wrap: initial;
+    }
+    li h3 + p {
+      margin-top: 8px;
+    }
+  }
+</style>

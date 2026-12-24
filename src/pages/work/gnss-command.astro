@@ -1,0 +1,11 @@
+---
+import Study from '../../layouts/Study.astro';
+import Position from '../../components/studies/Position.astro';
+import { projectFor } from '../../content/projects';
+
+const project = projectFor('gnss-command');
+---
+
+<Study {project}>
+  <Position {project} />
+</Study>

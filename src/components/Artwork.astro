@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../content/projects';
+interface Props {
+  project: Project;
+  large?: boolean;
+}
+const { project, large = false } = Astro.props;
+---
+
+<div class:list={['art', project.art, { large }]}>
+  {project.art === 'terrain' ? (
+    <img src={project.image.src} width="900" height="540" alt="" loading={large ? 'eager' : 'lazy'} />
+  ) : (
+    <Image
+      src={project.image}
+      widths={[450, 680, 900, 1200, 1500]}
+      sizes={
+        large
+          ? '(min-width:1200px) 960px, 90vw'
+          : '(max-width:730px) 90vw, (min-width:1440px) 700px, 50vw'
+      }
+      alt=""
+      format="webp"
+      quality={88}
+      loading={large ? 'eager' : 'lazy'}
+    />
+  )}
+  {project.art === 'vision' && <div class="corners" aria-hidden="true"></div>}
+</div>
+<style>
+  .art {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 5/3;
+    border-radius: var(--radius);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vision {
+    background: #111210;
+  }
+  .vision img {
+    mix-blend-mode: screen;
+    opacity: 0.91;
+  }
+  .corners {
+    position: absolute;
+    width: 41%;
+    height: 68%;
+    left: 19%;
+    color: var(--accent);
+    --rule: linear-gradient(currentColor, currentColor);
+    background:
+      var(--rule) left top,
+      var(--rule) left top,
+      var(--rule) right top,
+      var(--rule) right top,
+      var(--rule) left bottom,
+      var(--rule) left bottom,
+      var(--rule) right bottom,
+      var(--rule) right bottom;
+    background-size:
+      2px 9%,
+      9% 2px;
+    background-repeat: no-repeat;
+  }
+  .transfer {
+    background: linear-gradient(125deg, #b2cec3, #e0eae4 58%, #b9cec3);
+    padding: 0 5%;
+    align-items: center;
+  }
+  .transfer img {
+    height: auto;
+    box-shadow: 0 14px 30px #213b3640;
+    border-radius: 7px;
+  }
+  .transfer.large {
+    padding: 0;
+    aspect-ratio: auto;
+    border: 1px solid var(--line);
+  }
+  .transfer.large img {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    img {
+      transition: scale 0.35s cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+    :global(a:hover) img {
+      scale: 1.018;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import Study from '../../layouts/Study.astro';
+import Vision from '../../components/studies/Vision.astro';
+import { projectFor } from '../../content/projects';
+
+const project = projectFor('sentriface-edge');
+---
+
+<Study {project}>
+  <Vision />
+</Study>

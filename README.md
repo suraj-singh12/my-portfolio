@@ -1,76 +1,42 @@
-# Portfolio Live URL
-## Click [here](https://portfolio-suraj-singh.web.app)
+# Suraj Singh · Portfolio
 
+P2C is a local release candidate for owner review. Publication is pending separate authorization. The home page links to three case studies through both a mountain route and a project gallery. All reading and navigation work without scripts. Only GitHub is enabled for contact.
 
-<br/>
+## Run locally
 
-# Getting Started with Create React App
+Use Node 24 and npm. Run commands in the directory containing this file.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+```sh
+npm ci
+npm run dev
+```
 
-## Available Scripts
+Open the address printed by Astro, normally http://localhost:4321/. For a production preview, stop the dev server and run the following.
 
-In the project directory, you can run:
+```sh
+npm run validate
+npm run preview
+```
 
-### `npm start`
+- `npm run check` runs strict Astro and TypeScript diagnostics.
+- `npm run build` writes static files to `dist/`.
+- `npm run validate` runs both, then checks links, asset paths, fragments, canonical URLs, JSON-LD, sitemap entries and the 404 output.
+- `SITE_URL=https://suraj-singh12.github.io/my-portfolio/ npm run validate` tests subdirectory hosting. Use the same environment variable for preview and open `/my-portfolio/`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The default canonical target is the **proposed** custom domain. No domain or publication is required to run locally. The manual Pages workflow takes the actual address from GitHub.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Routes
 
-### `npm test`
+| URL relative to the deployment | Purpose |
+| --- | --- |
+| `/` | Work, approach, about and contact |
+| `/work/sentriface-edge/` | Local computer vision and human review |
+| `/work/android-rescue/` | Authorized file recovery and transfer |
+| `/work/gnss-command/` | Offline team positioning |
+| `/404.html` | Return to the home page |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Maintainer guide
 
-### `npm run build`
+Read [current state](docs/STATE.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN_SYSTEM.md), [content and licensing](docs/CONTENT.md), [performance checks](docs/PERFORMANCE.md) and [deployment and rollback](docs/DEPLOYMENT.md). Contributors using agents should also read [AGENTS.md](AGENTS.md).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This candidate is prepared on `feature/portfolio-v2` in [my-portfolio](https://github.com/suraj-singh12/my-portfolio). The existing `main` branch and Firebase-hosted portfolio remain unchanged. Review the content, imagery and performance before any public source upload or deployment. The future integration branch and hosting destination are subject to owner review. Only run the publish workflow after owner authorization.

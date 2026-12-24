@@ -1,0 +1,11 @@
+---
+import Study from '../../layouts/Study.astro';
+import Transfer from '../../components/studies/Transfer.astro';
+import { projectFor } from '../../content/projects';
+
+const project = projectFor('android-rescue');
+---
+
+<Study {project}>
+  <Transfer {project} />
+</Study>

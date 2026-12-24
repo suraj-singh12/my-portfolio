@@ -1,0 +1,227 @@
+---
+import { projects } from '../content/projects';
+import { study, number } from '../content/site';
+import Artwork from './Artwork.astro';
+import Icon from './Icon.astro';
+const released = projects.find((project) => project.slug === 'android-rescue');
+---
+
+<section id="work" aria-labelledby="selected">
+  <div class="bar">
+    <h2 id="selected">Selected work</h2>
+    {released?.release && (
+      <a class="release link" href={released.url + '/releases/tag/' + released.release}>
+        <span>Released</span>
+        {released.name} {released.release}
+        <Icon size={16} />
+      </a>
+    )}
+  </div>
+  <div class="gallery">
+    {projects.map((project, i) => (
+      <article>
+        <a class="case" href={study(project.slug)}>
+          <Artwork {project} />
+          <div class="info">
+            <div class="meta">
+              <span class="label">{number(i)}</span>
+              <span>{project.status}</span>
+            </div>
+            <h3 id={'project-' + project.slug}>{project.name}</h3>
+            <p>{project.summary}</p>
+            <div class="read">
+              View case study <Icon name="arrow" size={19} />
+            </div>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  #work {
+    border-top: 1px solid var(--line);
+    padding-bottom: var(--section);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(28px, 2.7vw, 42px) 0 clamp(20px, 2vw, 32px);
+  }
+  h2 {
+    padding-top: 0.12em;
+  }
+  .release {
+    font-size: 16px;
+  }
+  .release span {
+    font: 500 13px/1.3 var(--mono);
+    color: var(--rust);
+    margin-right: 5px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(34px, 3.1vw, 50px) clamp(28px, 3vw, 48px);
+  }
+  .case {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 26px;
+  }
+  .meta,
+  .read {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .meta {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .meta .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--rust);
+    font-size: 14px;
+  }
+  .meta .label::after {
+    content: '';
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+  }
+  h3 {
+    font-size: clamp(32px, 3vw, 46px);
+    margin: 18px 0 12px;
+  }
+  .read {
+    margin-top: auto;
+    padding-top: 22px;
+    letter-spacing: -0.016em;
+    font-weight: 550;
+  }
+  p {
+    max-width: 50ch;
+  }
+  .case:is(:hover, :focus-visible, :active) .read {
+    color: var(--rust);
+  }
+  article:first-child {
+    grid-column: 1/-1;
+  }
+  article:first-child a {
+    flex-direction: row-reverse;
+    align-items: center;
+    background: #111210;
+    color: var(--paper);
+    overflow: hidden;
+  }
+  article:first-child .info {
+    width: 46%;
+    padding: 4% 0 4% 5%;
+    flex: auto;
+  }
+  article:first-child :global(.art) {
+    width: 54%;
+    border-radius: 0;
+    align-self: stretch;
+    aspect-ratio: 1.67;
+  }
+  article:first-child h3 {
+    font-size: clamp(42px, 4.25vw, 65px);
+    margin: 24px 0 14px;
+  }
+  article:first-child :is(p, .meta) {
+    color: #d5d5cf;
+  }
+  article:first-child .label,
+  article:first-child .case:is(:hover, :focus-visible, :active) .read {
+    color: #ff825d;
+  }
+  article:first-child .read {
+    padding-top: 30px;
+  }
+  @media (max-width: 1050px) {
+    article:first-child :global(.art) {
+      width: 50%;
+      aspect-ratio: auto;
+    }
+    article:first-child .info {
+      width: 50%;
+    }
+    article:first-child h3 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 4.7vw, 46px);
+    }
+    .meta {
+      font-size: 14px;
+    }
+    .meta,
+    .meta .label {
+      gap: 8px;
+    }
+    .meta .label::after {
+      width: 18px;
+    }
+  }
+  @media (max-width: 730px) {
+    .bar {
+      display: block;
+      padding: 30px 0 18px;
+    }
+    .release {
+      font-size: 15px;
+      margin-top: 2px;
+    }
+    .release span {
+      font-size: 13px;
+    }
+    .gallery {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+    article:first-child a {
+      flex-direction: column;
+    }
+    article:first-child :global(.art) {
+      width: 100%;
+      aspect-ratio: 1.7;
+    }
+    article:first-child .info {
+      width: 100%;
+      padding: 20px clamp(19px, 6vw, 32px) 26px;
+    }
+    article:first-child .read {
+      padding-top: 18px;
+    }
+    .info {
+      padding-top: 20px;
+    }
+    h3 {
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 8vw, 38px);
+    }
+    .read {
+      padding-top: 16px;
+    }
+    .meta {
+      align-items: baseline;
+    }
+    .meta .label {
+      font-size: 13px;
+    }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import Page from './Page.astro';
+import Icon from '../components/Icon.astro';
+import Opening from '../components/studies/Opening.astro';
+import { projects, type Project } from '../content/projects';
+import { local, number, study } from '../content/site';
+import '../styles/studies.css';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const index = projects.findIndex((entry) => entry.slug === project.slug);
+const next = projects[(index + 1) % projects.length];
+const { outcome, release, url } = project;
+---
+
+<Page project={project}>
+  <article class="study wrap">
+    <div class="guide">
+      <a href={local('#work')} class="link back">
+        <Icon name="back" size={17} /> All work
+      </a>
+      <div class="label">
+        Case study <b>{number(index)}</b> / {number(projects.length - 1)}
+      </div>
+    </div>
+    <Opening {project} />
+    <div class="reading">
+      <div class="byline">
+        <div class="label">My contribution</div>
+        <p>{project.role}</p>
+      </div>
+      <slot />
+      <section class="outcome split" id="status">
+        <div>
+          <div class="label">{release ? 'Release evidence' : 'Development status'}</div>
+          <h2>{outcome.title}</h2>
+        </div>
+        <div>
+          <p>{outcome.detail}</p>
+          <p>{outcome.limits}</p>
+          <div class="actions">
+            {release && (
+              <a class="button" href={url + '/releases/tag/' + release}>
+                Release {release} <Icon />
+              </a>
+            )}
+            <a class={release ? 'link' : 'button'} href={url}>
+              {project.action} <Icon />
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <a class="next" href={study(next.slug)}>
+      <div>
+        <div class="label">Next case study · {number((index + 1) % projects.length)}</div>
+        <h2>{next.name}</h2>
+      </div>
+      <Icon name="arrow" size={42} />
+    </a>
+  </article>
+</Page>

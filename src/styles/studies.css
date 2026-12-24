@@ -1,0 +1,129 @@
+.study {
+  --space: clamp(54px, 6.3vw, 90px);
+  --gap: clamp(30px, 5vw, 82px);
+  --tint: #efeee7;
+  --pine: #153d31;
+}
+.study .guide,
+.study .next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+}
+.study .guide {
+  color: var(--muted);
+}
+.study .back {
+  font-size: 15px;
+  color: var(--ink);
+}
+.study .guide b,
+.study .reading .label,
+.study .next .label {
+  font-weight: 500;
+  color: var(--rust);
+}
+.study .reading {
+  max-width: 1050px;
+  margin: auto;
+}
+.study .reading > * {
+  margin-block: var(--space);
+}
+.study .reading > .byline {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  gap: 22px;
+  margin-top: clamp(30px, 4vw, 60px);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(30px, 4vw, 60px);
+  align-items: baseline;
+}
+.study .byline p {
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 60ch;
+}
+.study p + p {
+  margin-top: 1em;
+}
+.study .split {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--gap);
+}
+.study h2 {
+  font-size: clamp(36px, 3.55vw, 54px);
+}
+.study h3 {
+  font-size: clamp(28px, 2.4vw, 36px);
+}
+.study h2 + p:not(.split > p),
+.study h3 + p,
+.study .label + h2 {
+  margin-top: 16px;
+}
+.study figcaption {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+.study .outcome {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space);
+}
+.study .outcome .actions {
+  margin-top: 28px;
+}
+.study .next {
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.study .next h2 {
+  margin-top: 12px;
+  font-size: clamp(38px, 4.6vw, 70px);
+}
+.study .next svg {
+  flex: none;
+}
+.study .next:hover,
+.study .back:hover {
+  color: var(--rust);
+}
+.study .citation {
+  font-size: 15px;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .study .guide {
+    padding-block: 7px;
+    gap: 6px;
+  }
+  .study .split,
+  .study .reading > .byline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .study .reading > .byline {
+    gap: 10px;
+  }
+  .study .next svg {
+    width: 26px;
+  }
+  .study .next h2 {
+    font-size: clamp(29px, 8.6vw, 44px);
+  }
+  .study .outcome .actions {
+    gap: 12px 20px;
+  }
+  .study figcaption {
+    font-size: 14px;
+  }
+}

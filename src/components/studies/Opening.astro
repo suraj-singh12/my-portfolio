@@ -1,0 +1,379 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Project } from '../../content/projects';
+import compact from '../../assets/rescue-compact.webp';
+import Icon from '../Icon.astro';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { art, name, category, platform, status, image, lead, caption } = project;
+const small =
+  art === 'transfer'
+    ? await getImage({ src: compact, widths: [400, 600, 800, compact.width], quality: 92 })
+    : null;
+---
+
+<div class:list={['opening', art]}>
+  <div class="copy">
+    <div class="label">
+      {category} · {platform}
+    </div>
+    <h1>
+      {name}
+      <span>.</span>
+    </h1>
+    <p>{lead}</p>
+    <a class="link" href="#status">
+      {status}
+      <Icon name="down" size={17} />
+    </a>
+  </div>
+  <figure>
+    {art === 'vision' && (
+      <Image
+        src={image}
+        alt=""
+        widths={[400, 560, 750, 960, 1250]}
+        sizes="(max-width:760px) 90vw, (max-width:1440px) 48vw, 695px"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+        quality={81}
+      />
+    )}
+    {art === 'terrain' && <img src={image.src} width="900" height="540" fetchpriority="high" alt="" />}
+    {art === 'transfer' && small && (
+      <picture>
+        <source
+          media="(max-width:660px)"
+          width={compact.width}
+          height={compact.height}
+          srcset={small.srcSet.attribute}
+          sizes="80vw"
+        />
+        <Image
+          src={image}
+          widths={[820, 1150, 1620]}
+          sizes="(min-width:1440px) 1000px, 76vw"
+          loading="eager"
+          fetchpriority="high"
+          quality={94}
+          format="webp"
+          alt="The verified simulator offers Quick Rescue, Browse files and Send to phone."
+        />
+      </picture>
+    )}
+    <figcaption>
+      {caption}
+      {art === 'transfer' && (
+        <>
+          <a class="full compact" href={compact.src}>
+            View full size
+          </a>
+          <a class="full wide" href={image.src}>
+            View full size
+          </a>
+        </>
+      )}
+    </figcaption>
+  </figure>
+</div>
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    padding: clamp(50px, 5vw, 76px) 0 clamp(44px, 5vw, 76px) 10%;
+  }
+  .label {
+    color: var(--rust);
+  }
+  h1 {
+    font-size: clamp(68px, 7.5vw, 112px);
+    line-height: 0.96;
+    margin: 32px 0 20px;
+    letter-spacing: -0.033em;
+  }
+  p {
+    font-size: clamp(20px, 1.7vw, 26px);
+    line-height: 1.4;
+    letter-spacing: -0.027em;
+    max-width: 32ch;
+  }
+  .link {
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .link svg {
+    flex: none;
+  }
+  figure {
+    position: relative;
+    min-width: 0;
+  }
+  .opening figcaption {
+    position: absolute;
+    bottom: 19px;
+    right: 24px;
+    font-size: 14px;
+    margin: 0;
+  }
+  .vision {
+    background: #101110;
+    color: var(--paper);
+  }
+  .vision .label,
+  .vision .link:hover {
+    color: #ff885d;
+  }
+  .vision p,
+  .vision figcaption {
+    color: #dfdfdb;
+  }
+  .vision .link:focus-visible {
+    outline-color: #ff885d;
+  }
+  .vision img,
+  .terrain img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vision img {
+    object-position: 40% center;
+    mask-image: linear-gradient(90deg, transparent, black 25%);
+  }
+  .vision figure:before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 15% 35% 20% 14%;
+    --l: linear-gradient(var(--accent), var(--accent));
+    background:
+      var(--l) left top,
+      var(--l) left top,
+      var(--l) right top,
+      var(--l) right top,
+      var(--l) left bottom,
+      var(--l) left bottom,
+      var(--l) right bottom,
+      var(--l) right bottom;
+    background-repeat: no-repeat;
+    background-size:
+      2px 30px,
+      30px 2px;
+  }
+  .vision figcaption {
+    text-shadow: 0 1px 4px black;
+    background: #101110c9;
+    border-radius: 4px;
+    padding: 3px 7px;
+  }
+  .terrain {
+    background: #f2efdc;
+    grid-template-columns: 52% 48%;
+  }
+  .terrain figure {
+    margin-left: -34%;
+  }
+  .terrain img {
+    mask-image: linear-gradient(90deg, transparent 23%, black 47%);
+    object-position: 56% center;
+  }
+  .terrain h1 {
+    font-size: clamp(55px, 6.25vw, 92px);
+  }
+  .terrain figcaption {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .transfer {
+    display: block;
+    overflow: visible;
+  }
+  .transfer .copy {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    column-gap: 4%;
+    padding: clamp(24px, 3vw, 44px) 0 36px;
+    align-items: center;
+  }
+  .transfer h1 {
+    grid-column: 1;
+    grid-row: 2/4;
+    margin: 18px 0 0;
+    font-size: clamp(56px, 6.6vw, 100px);
+  }
+  .transfer p {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .transfer .link {
+    grid-column: 2;
+    margin-top: 12px;
+  }
+  picture {
+    display: block;
+    background: #c5dcd1;
+    border-radius: var(--radius);
+    padding: 4% 10%;
+  }
+  picture img {
+    border-radius: 8px;
+    box-shadow: 0 12px 28px #12352b21;
+    width: 100%;
+    height: auto;
+  }
+  .full {
+    flex-shrink: 0;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--ink);
+  }
+  .full:hover {
+    color: var(--rust);
+  }
+  .compact {
+    display: none;
+  }
+  @media (max-width: 660px) {
+    .compact {
+      display: inline-flex;
+    }
+    .wide {
+      display: none;
+    }
+  }
+  .transfer figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-wrap: pretty;
+    font-size: 15px;
+    min-height: 44px;
+    position: static;
+    margin-top: 12px;
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .copy {
+      padding-left: 8%;
+    }
+    .vision h1 {
+      font-size: 7.65vw;
+    }
+    .terrain h1 {
+      font-size: 6.4vw;
+    }
+    .terrain img {
+      mask-image: linear-gradient(90deg, transparent 27%, black 49%);
+    }
+    .terrain .link {
+      font-size: 15px;
+    }
+    .vision figure:before {
+      inset: 20% 23% 24% 5%;
+    }
+    .opening figcaption {
+      font-size: 13px;
+      right: 12px;
+      bottom: 12px;
+    }
+    .transfer h1 {
+      font-size: 7vw;
+    }
+  }
+  @media (max-width: 760px) {
+    .opening {
+      display: block;
+    }
+    .opening .copy {
+      display: block;
+      padding: 32px 6% 0;
+    }
+    .opening h1 {
+      font-size: clamp(35px, 10.4vw, 70px);
+      margin: 20px 0 12px;
+      line-height: 1.04;
+    }
+    .terrain h1 {
+      font-size: clamp(37px, 10.8vw, 68px);
+    }
+    .opening p {
+      font-size: clamp(18px, 4vw, 22px);
+      max-width: 40ch;
+    }
+    .opening .link {
+      margin-top: 12px;
+      text-wrap: balance;
+    }
+    .opening .label {
+      text-wrap: balance;
+    }
+    @media (max-width: 370px) {
+      .terrain .link {
+        max-width: 21ch;
+      }
+    }
+    .opening figure {
+      margin: 0;
+    }
+    .opening img {
+      position: static;
+      mask-image: none;
+    }
+    .vision img,
+    .terrain img {
+      aspect-ratio: 5/3;
+      height: auto;
+      mask-image: linear-gradient(transparent, black 20%);
+    }
+    .vision figure:before {
+      inset: 0 auto auto 19%;
+      width: 41%;
+      aspect-ratio: 1;
+      transform: translateY(23%);
+      background-size:
+        2px 16px,
+        16px 2px;
+    }
+    .opening figcaption {
+      position: static;
+      padding: 10px 6% 17px;
+      font-size: 13px;
+    }
+    .terrain figcaption {
+      background: none;
+    }
+    .transfer .copy {
+      padding: 18px 0 22px;
+    }
+    .transfer h1 {
+      font-size: 11.1vw;
+    }
+    .transfer figcaption {
+      padding: 0;
+      font-size: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+    picture {
+      padding: 5%;
+    }
+  }
+</style>
