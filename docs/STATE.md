@@ -1,8 +1,28 @@
-# Main · Editorial refinement
+# Main · Résumé and link behavior
 
-Reviewed source [`86ad443`](https://github.com/suraj-singh12/my-portfolio/commit/86ad443c134222340ea6b288747a38ed1f0a1699) advanced `main` from `0f13a24` through the approved `dev` work. The editorial comparison starts at `ee53f27`. The follow-up handoff changes documentation only. Match the full `main` hash in the handoff before running Mac checks.
+Verified [`56ee232`](https://github.com/suraj-singh12/my-portfolio/commit/56ee2328cd3e6d2454e6ce3bca90f6064e2a0fc9) on both remote branches after promotion from `dev`. This follow-up updates the record only. The owner approved the September 2024 résumé. Its Drive viewer uses the same file ID as the legacy download. Sharing settings are unchanged.
 
 **Publication pending.** No deployment, workflow dispatch, DNS or hosting change. [Legacy source](https://github.com/suraj-singh12/my-portfolio/tree/release/legacy-main) remains at `a0ff087f7d88080882ed99d9fbf87d4579982de8`. Confirm the live version in release history before any [rollback](DEPLOYMENT.md#firebase-rollback).
+
+## Link checks
+
+- Root, Pages subpath and Firebase URL validation passed with five documents and 125 internal references each. The validator also rejected eight broken link variants.
+- Linux Chromium checked the hero at 29 widths from 320 to 1920 px in both themes. LinkedIn and View résumé stayed together. Ten axe scans across the five pages reported no violations.
+- Keyboard on desktop and emulated touch with JavaScript off on mobile each opened 23 separate tabs. All had a null opener and empty referrer. Full-size images loaded. Internal navigation, status links and 404 recovery stayed in the original tab.
+- External responses were simulated for browser checks. Cloud network restrictions prevented confirmation of live availability, including anonymous Drive access. Existing destinations, metadata, artwork and copy were preserved.
+
+## Before publication
+
+1. Recheck the ten destinations and product releases. Open the [résumé](CONTENT.md#résumé-and-link-behavior) signed out and confirm it displays the intended September 2024 file. Confirm that the SentriFace page is serving the intended content.
+2. Obtain [image and social reuse approval](CONTENT.md#publication-decisions). Keep the portrait and direct email link excluded.
+3. Run [native Safari, Brave and mobile Lighthouse on Mac](PERFORMANCE.md) against the final revision. Retain all 12 samples. No Mac was available here.
+4. Obtain separate authorization for a specific release and target. Record the actual release under [operating procedures](OPERATIONS.md).
+
+---
+
+# Historical review · c21f594
+
+Reviewed source [`86ad443`](https://github.com/suraj-singh12/my-portfolio/commit/86ad443c134222340ea6b288747a38ed1f0a1699) advanced `main` from `0f13a24` through the approved `dev` work. The editorial comparison starts at `ee53f27`. The follow-up handoff changes documentation only. Match the full `main` hash in the handoff before running Mac checks.
 
 ## Editorial review
 
@@ -15,13 +35,6 @@ The four primary pages went from 1,675 to 1,206 words in the rendered HTML bodie
 | Accessibility and navigation | Pass within scope | 40 axe scans at 390 and 1440 px found no violations. Checked 328 keyboard stops, skip link, study navigation, reduced motion, appearance persistence and blocked storage. Touch was emulated. Mountain navigation and recovery from a missing URL worked with scripts off. |
 | Sharing and privacy | Pass within scope | Root and subpath canonicals, structured data, robots, sitemap, four 1200 × 630 previews, 404 status, approved links, notices and personal exclusions checked. No external resources requested. |
 | Product evidence | Reviewed | Owner brief and recorded release evidence support the [project descriptions](CONTENT.md). Edge is in development. Android Rescue Local 3.1.0 is released. GNSS 2.0.0 is a software-qualified pre-release. Physical acceptance remains open. |
-
-## Before publication
-
-1. Recheck the nine destinations and current product documentation and releases. Cloud restrictions prevented fresh live checks. Confirm that the SentriFace page is serving the intended content.
-2. Obtain [image and social reuse approval](CONTENT.md#publication-decisions). Keep the portrait, personal email and CV excluded.
-3. Run [native Safari, Brave and mobile Lighthouse on Mac](PERFORMANCE.md) against the final revision. Retain all 12 samples. No Mac was available here.
-4. Obtain separate authorization for a specific release and target. Record the actual release under [operating procedures](OPERATIONS.md).
 
 ---
 
