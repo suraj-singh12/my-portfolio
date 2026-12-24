@@ -8,24 +8,22 @@ interface Props {
 }
 const { project } = Astro.props;
 const flow = [
-  ['Save', 'Android records the fix locally, even when Command is out of reach.'],
-  ['Send', 'Back on local Wi-Fi, the phone sends the saved position.'],
-  ['Store', 'Command saves the position in SQLite before sending a receipt.'],
-  ['Confirm', 'The phone marks the position as delivered when it gets the receipt.'],
+  ['Save', 'Android saves each position locally.'],
+  ['Send', 'The phone sends saved positions over local Wi-Fi once Command is reachable.'],
+  ['Store', 'Command commits each position to SQLite before sending a receipt.'],
+  ['Confirm', 'Android marks the position delivered when the receipt arrives.'],
 ];
 ---
 
 <section class="compare">
   <div>
-    <h2>A fresh position without Wi-Fi</h2>
+    <h2>Satellite fixes offline</h2>
     <p>
-      A phone can get a satellite fix even when it can’t reach the laptop. Android shows how old
-      that fix is and whether Command has received it. In these tests, one fix is a second old
-      and the other is 42 seconds old. Both are still on the phone, waiting to sync.
+      Android can record satellite fixes while Command is unreachable.
+      The phone shows the age of each fix separately from its delivery status.
     </p>
     <p>
-      Teams save maps and terrain on the laptop before going offline. When a phone falls out of range,
-      Command keeps its last known position visible and marks it as old.
+      Saved maps and terrain keep the last known positions visible offline.
     </p>
   </div>
   <figure>
@@ -46,12 +44,12 @@ const flow = [
       />
     </div>
     <figcaption>
-      Android interface tests · Day and night views with test positions.
+      Android tests · Both fixes await delivery, one fresh (1 s) and one stale (42 s).
     </figcaption>
   </figure>
 </section>
 <section class="feature">
-  <div class="label">How one position reaches Command</div>
+  <div class="label">Position sync</div>
   <h2>Save first, then confirm delivery</h2>
   <div class="sequence">
     <div class="lanes" aria-hidden="true">
@@ -73,26 +71,26 @@ const flow = [
     </ol>
   </div>
   <p class="retry">
-    <strong>If the receipt gets lost,</strong> Android sends the position again. Command
-    recognizes the duplicate and returns a receipt without adding another point to the track.
+    <strong>If a receipt is lost,</strong> Android resends the position.
+    Command detects the duplicate and returns a receipt without adding a second point.
   </p>
   <a href={project.url + '/blob/main/docs/architecture.md'} class="link citation">
-    Read the architecture notes <Icon size={16} />
+    Architecture notes <Icon size={16} />
   </a>
 </section>
 <section class="decisions">
   <div>
     <h2>Gaps in the route</h2>
     <p>
-      Someone might double back between two readings. Command checks the quality and timing of
-      each fix and excludes gaps from the distance travelled. Teams can review the saved route later.
+      Command checks the timing and quality of each fix. It flags stale positions
+      and excludes gaps from distance calculations.
     </p>
   </div>
   <div>
-    <h2>Acknowledging an SOS</h2>
+    <h2>SOS acknowledgement</h2>
     <p>
-      A receipt tells the phone that the laptop stored the SOS. The alert stays open until an operator
-      acknowledges it. An enrolled phone can then show the sender that a person has responded.
+      A receipt confirms that Command stored the SOS. The alert stays open until
+      an operator acknowledges it. The enrolled phone can show both states.
     </p>
   </div>
 </section>

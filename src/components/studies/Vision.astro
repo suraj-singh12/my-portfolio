@@ -1,27 +1,17 @@
 ---
 const stages = [
-  [
-    'The collection',
-    'The entire collection stays on the reviewer’s computer.',
-  ],
-  [
-    'A possible match',
-    'Face matching suggests photos for a closer look.',
-  ],
-  [
-    'A human decision',
-    'The reviewer checks the full scene and can reject a suggestion.',
-  ],
+  ['Local processing', 'Photos stay on the workstation.'],
+  ['Match suggestions', 'Facial recognition suggests photos to inspect.'],
+  ['Human-reviewed records', 'Only matches confirmed against the original photo enter the record.'],
 ];
 ---
 
 <section class="feature">
   <div class="split">
-    <h2>A shortlist for review</h2>
+    <h2>From photos to records</h2>
     <p>
-      A face in a group photo might be partly hidden or out of focus. Edge uses resemblance to
-      narrow the search. The reviewer can open the full scene, check the people and setting,
-      and decide whether the identification is right.
+      Each confirmed sighting links back to its source photo. Reviewers can trace how
+      people and events connect across the collection.
     </p>
   </div>
   <figure>
@@ -99,30 +89,27 @@ const stages = [
   </figure>
 </section>
 <section class="split">
-  <h2>Keeping photos local</h2>
+  <h2>Privacy and performance</h2>
   <div>
     <p>
-      Face matching runs on the reviewer’s computer, so photos stay off the server.
-      I’m designing the setup process to show people where their data will be stored
-      before they open a collection.
+      Recognition runs on the CPU without cloud services or a dedicated GPU.
+      Browsing takes priority during a search.
     </p>
     <p>
-      Searching and browsing share the same computer. When they compete for resources,
-      I prioritize browsing so reviewers can inspect a photo while the search continues.
+      Edge encrypts records and manages photos locally. Access is role-based, with
+      controlled recovery.
     </p>
   </div>
 </section>
 <section class="split">
-  <h2>Beyond the desktop app</h2>
+  <h2>Beyond the desktop</h2>
   <div>
     <p>
-      I work on the SentriFace product website and the way it handles customer enquiries.
-      My aim is to explain what stays on the device and give people a way to ask about
-      privacy before they install Edge.
+      The SentriFace website introduces Edge and handles customer enquiries.
     </p>
     <p>
-      I also work on the licensing infrastructure. The challenge is to manage licences
-      securely while allowing reviewers to work offline.
+      Licensing and release tools share the site’s design language. Each system has
+      separate access controls.
     </p>
   </div>
 </section>

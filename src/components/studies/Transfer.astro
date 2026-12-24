@@ -16,11 +16,11 @@ const checks = [
 
 <section>
   <div class="split">
-    <h2>Copying from an authorized phone</h2>
+    <h2>Authorized access</h2>
     <p>
-      Unlock a phone you own or have permission to use. Authorize the Mac over USB or
-      pair over local Wi-Fi. Android controls which files are accessible. Local can’t recover deleted
-      files or get past a screen lock.
+      Unlock the device and authorize the Mac over USB or pair over local Wi-Fi.
+      Rescue can only access files Android permits. It can’t bypass a screen lock
+      or recover deleted files.
     </p>
   </div>
   <figure class="pair">
@@ -31,14 +31,13 @@ const checks = [
           width={selection.width}
           height={selection.height}
           loading="lazy"
-          alt="Enlarge the selection. Field notes and Route plan selected. Equipment list left out."
+          alt="Enlarge selection. Field notes and Route plan selected, Equipment list excluded."
         />
       </a>
-      <h3>Choose what to save</h3>
+      <h3>Selective recovery</h3>
       <p>
-        Choose categories in Quick Rescue or pick individual items in Files. Before copying, check
-        where the files will go and what’s missing. If a scan ends early, Rescue asks you to
-        confirm that you want to continue with a partial list.
+        Select files, folders or categories. If a scan stops early, Rescue flags the partial
+        list and asks for confirmation before copying.
       </p>
     </div>
     <div>
@@ -48,18 +47,18 @@ const checks = [
           width={receipt.width}
           height={receipt.height}
           loading="lazy"
-          alt="Enlarge the receipt. Two files saved, both checked on the Mac and matched against the phone."
+          alt="Enlarge receipt. Both Mac copies match the originals on the phone."
         />
       </a>
-      <h3>Read the receipt</h3>
+      <h3>File verification</h3>
       <p>
-        The Mac records a SHA-256 checksum for each copy. On supported phones, Rescue can also
-        compare eligible files with the originals. Both files shown here matched. After a disconnect,{' '}
-        <strong>Resume copy</strong> rechecks receipts and restarts incomplete files from the beginning.
+        The Mac records a SHA-256 checksum for each copy. On supported devices, Rescue compares
+        eligible files with the originals. <strong>Resume copy</strong> checks receipts and
+        restarts incomplete files from the beginning.
       </p>
     </div>
     <figcaption>
-      Two separate simulator examples with synthetic files. Select either image to enlarge it.
+      Two separate simulator examples with synthetic files. Select either to enlarge.
     </figcaption>
   </figure>
 </section>
@@ -67,12 +66,11 @@ const checks = [
   <div class="label">Mac to phone · Simulator test</div>
   <h2>One disconnect, two files to retry</h2>
   <p>
-    Share sends files and folders to the phone without overwriting existing files. In a test with
-    three files, the simulator dropped the connection during the second transfer. The first file
-    was already on the phone.
+    Share sends files and folders without overwriting existing files. The simulator disconnected
+    during the second transfer.
   </p>
   <table>
-    <caption>Three synthetic files sent to the simulated phone</caption>
+    <caption>Three synthetic files sent to the simulator</caption>
     <thead>
       <tr>
         <th scope="col">Item</th>
@@ -104,24 +102,24 @@ const checks = [
     </tbody>
   </table>
   <p>
-    Once Local verified the same phone, <strong>Retry remaining</strong> offered just the last two files.
-    Each started from the beginning. All three matched byte for byte in the simulator. Restarting a whole
-    file costs time, but makes it clear what still needs checking.
+    After reconnecting, Rescue verified the same device. <strong>Retry remaining</strong>
+    offered only files 2 and 3. Both started from the beginning. All three files matched
+    their originals byte for byte in the simulator.
   </p>
   <a href={project.url + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md'} class="link citation">
-    Read the simulator test results <Icon size={16} />
+    Simulator test results <Icon size={16} />
   </a>
 </section>
 <section class="split">
   <h2>Keeping the retry screen open</h2>
   <div>
     <p>
-      A simulator test exposed a race condition. Rescue verified the phone and enabled retry,
-      then a delayed connection update closed the review screen just as the user opened it.
+      In the simulator, a delayed connection update could close the retry screen just
+      as it opened.
     </p>
     <p>
-      The fix keeps the screen open when the update refers to the same connection. A regression
-      test delays that update to reproduce the original timing.
+      The fix keeps the screen open for updates to the same connection. A regression
+      test reproduces the race condition’s timing.
     </p>
   </div>
 </section>

@@ -28,78 +28,78 @@ export const projects: Project[] = [
   {
     slug: 'sentriface-edge',
     name: 'SentriFace Edge',
-    category: 'Computer vision',
-    platform: 'Desktop',
+    category: 'Edge AI',
+    platform: 'Desktop software',
     status: 'In development',
     summary:
-      'Find a person in a photo collection without uploading the pictures. Edge suggests possible matches on the desktop and leaves the decision to the reviewer.',
+      'Offline facial recognition helps reviewers build searchable records of people, events and connections from photos.',
     decision: {
-      title: 'Keep photos local',
+      title: 'Intelligence at the edge',
       detail:
-        'Running face matching locally keeps photos off a server. The trade-off is that browsing and search share one computer, so I prioritize keeping the interface responsive.',
+        'Face matching runs on the workstation. Browsing takes priority so reviewers can inspect photos while the search continues.',
     },
-    lead: 'I’m building an offline desktop app that helps reviewers find photos of a person without uploading the collection.',
-    role: 'I design the architecture and review interface around two requirements. Sensitive photos stay on the device, and a person makes the final identification.',
-    previewAlt: 'SentriFace Edge. An illustrated face formed from points on a dark background.',
+    lead: 'Turn photographic evidence into searchable records of people, events and connections. Review face matches entirely offline.',
+    role: 'Product design, system architecture, local AI integration, secure data management, implementation review and release engineering.',
+    previewAlt: 'SentriFace Edge, in development. A synthetic face drawn in points.',
     image: vision,
     art: 'vision',
     caption: 'Concept illustration · Synthetic face',
     url: 'https://sentriface.in/',
     action: 'Visit SentriFace',
     outcome: {
-      title: 'Preparing for a desktop release',
+      title: 'Release engineering',
       detail:
-        'I plan how to qualify a build for release, with tests for setup, secure local data handling and offline review. I also work on deployment automation and documentation.',
+        'The release process covers Windows packaging, automated tests, security checks, deployment automation and documentation.',
       limits:
-        'Edge is in development. The illustrations show the proposed workflow.',
+        'Edge remains in development as security, reliability and compatibility tests continue.',
     },
   },
   {
     slug: 'android-rescue',
     name: 'Android Rescue',
-    category: 'File recovery',
+    category: 'Device recovery',
     platform: 'macOS & Android',
     status: 'Released · Local 3.1.0',
     summary:
-      'Copy files from an authorized Android phone to a Mac, check what arrived and retry interrupted transfers over USB or local Wi-Fi.',
+      'Recover accessible files from authorized Android devices on macOS. Verify each copy and retry interrupted transfers.',
     decision: {
-      title: 'Retry only what’s left',
+      title: 'Recovery without repetition',
       detail:
-        'I designed retries around a receipt for each file. If the connection drops, Rescue can check what arrived and skip files that are already complete.',
+        'After a disconnect, file receipts let Rescue skip verified copies and offer only unfinished files for retry.',
     },
-    lead: 'Rescue shows you which files made it from your Android phone to your Mac, even if the connection drops.',
-    role: 'I designed how people select files and resume transfers. I reviewed the implementation, tested disconnects in the simulator and packaged the macOS release.',
+    lead: 'Copy files from an authorized Android device to a Mac. Verify what arrived and retry interrupted transfers.',
+    role: 'Product architecture, recovery and transfer design, implementation review, simulator testing and macOS release preparation.',
     previewAlt: 'Android Rescue. The Local workspace with a simulated phone connected to a Mac.',
     image: rescue,
     art: 'transfer',
-    caption: 'Android Rescue Local 3.1.0 · Simulated phone and synthetic data',
+    caption: 'Android Rescue Local 3.1.0 · Simulated phone and synthetic files',
     url: person.github + '/android-rescue-bridge',
     action: 'View on GitHub',
     release: 'v3.1.0',
     outcome: {
       title: 'Android Rescue Local 3.1.0',
       detail:
-        'The Mac app and portable archive passed software qualification. Both require macOS 13 or later, Python and Android Platform-Tools. Neither package is signed or notarized.',
+        'The Mac app and portable archive passed software qualification. Both require macOS 13 or later, Python and Android Platform-Tools. Neither is signed or notarized.',
       limits:
-        'I still need to test reconnection with a physical phone and installation on a clean Mac. The Android Rescue Bridge project also includes Rescue Remote, a separate remote-access prototype.',
+        'Tests for reconnecting a physical phone and installing on a clean Mac are pending. Rescue Remote is a separate prototype.',
     },
   },
   {
     slug: 'gnss-command',
     name: 'GNSS Android & Command',
-    category: 'Offline mapping',
-    platform: 'Android & desktop',
+    category: 'Offline positioning',
+    platform: 'Android & Desktop',
     status: 'Software-qualified pre-release · 2.0.0',
     summary:
-      'Android phones record positions offline and sync them to a laptop on local Wi-Fi. A shared map shows where each teammate was last seen and when.',
+      'Android phones record positions offline and sync them to a shared desktop map over local Wi-Fi.',
     decision: {
-      title: 'Flag stale positions',
+      title: 'Trustworthy position records',
       detail:
-        'I show the age of each phone’s last known position on the map. If two readings are too far apart in time, I leave the gap out of the distance travelled.',
+        'Each position shows its age and delivery status. Distance calculations exclude gaps between readings.',
     },
-    lead: 'Teams can record routes beyond Wi-Fi range and bring them together on a laptop with offline maps.',
-    role: 'I defined how the phone and laptop confirm delivery of each position. I also review the map interface and plan field tests for gaps in coverage.',
-    previewAlt: 'GNSS Android & Command. A fictional route across a contour map.',
+    lead: 'Record routes beyond network coverage. Command maps each team member’s last known position when Android devices reconnect.',
+    role: 'Product architecture, position sync and delivery design, map interface review and qualification planning.',
+    previewAlt: 'GNSS Android & Command, a software-qualified pre-release. A fictional route crosses a contour map.',
     image: terrain,
     art: 'terrain',
     caption: 'Illustration · Fictional route',
@@ -109,9 +109,9 @@ export const projects: Project[] = [
     outcome: {
       title: 'Version 2.0.0 pre-release',
       detail:
-        'Version 2.0.0 includes a debug Android APK and unsigned Command builds for macOS, Windows and Linux. The desktop apps passed automated smoke tests. The demo uses simulated positions on an emulator.',
+        'A debug Android APK ships alongside unsigned Command builds for macOS, Windows and Linux. Desktop builds passed automated smoke tests. The emulator demo uses simulated positions.',
       limits:
-        'Field acceptance on physical devices is pending. I still need to test long periods offline, phone power management, live map downloads and SOS audio.',
+        'Field tests on physical devices are pending for extended offline use, phone power management, live map downloads and SOS audio.',
     },
   },
 ];

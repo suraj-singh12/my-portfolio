@@ -2,8 +2,8 @@ export const person = {
   name: 'Suraj Singh',
   role: 'Software Engineer & Product Builder',
   intro:
-    'I build privacy-focused software and reliable systems for desktop and mobile — from product design and architecture to security, testing and release.',
-  contact: 'If you’re hiring or have a project in mind, tell me about the problem you’re working on. You can reach me on LinkedIn.',
+    'Building software for environments where privacy, reliability and offline operation matter.',
+  contact: 'Open to conversations about software engineering, product development and technical challenges.',
   experience: {
     employer: 'JPMorgan Chase',
     previousRole: 'Software Engineer',
@@ -13,8 +13,8 @@ export const person = {
     ],
   },
   about: [
-    'I design the interface and architecture for my independent and open-source projects. In Android Rescue, I used a receipt for each file to show people what arrived and what to retry after a disconnect.',
-    'I reviewed the implementation, tested interrupted transfers in a simulator and shipped the Mac app and portable archive.',
+    'I build tools for private photo review, Android file recovery and mapping beyond network coverage.',
+    'From product design and architecture through implementation review, testing and release, I focus on how software handles interruptions.',
   ],
   github: 'https://github.com/suraj-singh12',
   linkedin: 'https://www.linkedin.com/in/suraj-singh-5092/',
