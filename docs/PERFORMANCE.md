@@ -2,9 +2,11 @@
 
 Use a stable machine on mains power, with Low Power Mode off. Close other workloads. Keep the browser version, OS, power mode, Node version and machine fixed for the comparison. Record them alongside the results. The cloud run used Linux and emulation. The Mac run is an independent check.
 
-## P4 · Single revision on the owner’s Mac
+## Single revision on the owner’s Mac
 
-The pending P4 check covers the four primary pages of `4870cfb` in three rounds. The historical paired procedure below compares older archives. Its separate runner is unnecessary for this single-revision check.
+Use the exact candidate from the acceptance handoff. Check out that revision locally and compare `git rev-parse HEAD` with the full supplied hash before starting. The original P4 record for `4870cfb` is historical. Keep each revision’s results separate.
+
+Before measuring, check the production preview in native Safari and Brave on macOS. Record browser and OS versions, keyboard settings and Shields state. Exercise both themes, narrow and wide windows, keyboard focus, the ridge and study links, reduced motion, scripts disabled and 404 recovery. Close these browsers before the sequential Chrome measurements.
 
 Start at the repository root with Node 24, Python 3 and installed Google Chrome. Use a clean copy of the candidate. The example below prepares that copy from Git, serves uncompressed files on loopback and installs pinned tools only in a new temporary directory. It has not been run on the owner’s Mac. Use a private working directory with enough disk space for the traces. Keep other browser tests and builds closed. Run in Bash on mains power with Low Power Mode off.
 
@@ -12,11 +14,11 @@ Start at the repository root with Node 24, Python 3 and installed Google Chrome.
 (
   set -euo pipefail
   test "$(uname -s)" = Darwin
-  revision=4870cfbd5116cf327ed724349a7b89ffe0aa5f9b
+  revision=$(git rev-parse --verify HEAD)
   export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   test -x "$CHROME_PATH"
   unset SITE_URL
-  base=$(mktemp -d "$HOME/portfolio-p4.XXXXXXXX")
+  base=$(mktemp -d "$HOME/portfolio-audit.XXXXXXXX")
   echo "Private reports in $base/results"
   mkdir "$base/site" "$base/tools" "$base/results"
   git archive "$revision" | tar -x -C "$base/site"

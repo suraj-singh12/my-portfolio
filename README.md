@@ -2,7 +2,7 @@
 
 A static Astro portfolio for Suraj Singh. The mountain links to three case studies. The rest of the homepage covers engineering decisions, independent projects, previous experience and contact. Use the sun or moon in the header to change appearance. With scripts disabled the site follows the system theme and every link still works.
 
-**Status** · The candidate on `dev` awaits visual acceptance. `main` holds the approved version. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
+**Status** · The editorial refinement on `dev` awaits final acceptance. `main` holds the approved version. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
 
 ## Run locally
 

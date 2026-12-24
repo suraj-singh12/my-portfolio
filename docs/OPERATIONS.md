@@ -12,7 +12,9 @@
 - Inspect both color schemes at 320, 390, 768, 1024 and 1440 px and around each changed breakpoint. Check wrapping, image crops, contrast and legibility. Check with browser zoom, reduced motion, blocked storage and scripts off.
 - Tab through the skip link, navigation, appearance button, gallery, next study and footer. Activate with the keyboard. Test touch targets, theme changes across pages, all three mountain labels, image links and 404 recovery. Run an accessibility scan and inspect screenshots.
 - Confirm social metadata, canonical origin, sitemap, robots, contact links, license files and external destinations. Check `git diff --check`, staged changes, untracked files and generated output for accidental private data or credentials. Keep temporary output outside the repository. Record browser versions and distinguish emulation from native checks.
-- Update the state and evidence. Share a private preview, representative screenshots and open decisions for owner review. Wait for approval before a push or merge. Complete the [Mac checks](PERFORMANCE.md) against the intended revision before calling it qualified.
+- For editorial changes, compare affected HTML with the last reviewed build. Refresh 1200 × 630 social images when their visible copy changes. Check that the new wording also reaches the description, share tags and structured profile. Reuse previous evidence only for unchanged behavior.
+- Record each release claim separately from URL availability. Distinguish owner-supplied review results, direct observations and prior documentation. Preserve outstanding physical-device tests when a release tag is confirmed.
+- Update the state and evidence. Share the exact Git revision, a private preview, representative screenshots and open decisions for owner review. Wait for approval before a push or merge. Complete the [Mac checks](PERFORMANCE.md) against the intended revision before calling it qualified.
 
 ## After every merge into main
 

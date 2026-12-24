@@ -1,15 +1,33 @@
-# Dev · Awaiting visual acceptance
+# Dev · Awaiting final acceptance
 
-Started from verified remote main `0f13a24` in the dedicated portfolio repo. The candidate is local to `dev`. No push, merge, public deployment, DNS, Pages setting, Firebase configuration or product repository change was made.
+The starting point was the clean local `dev` commit `12d2eec79d51bd350e4e6e394b5f2cd5e0a3f918`. The acceptance candidate is the commit containing this update. Match `git rev-parse HEAD` against the delivered full revision before testing. Remote main remained at `0f13a24`. No push, merge, deployment, DNS or hosting change was made.
 
-## What to review
+## Editorial scope
 
-- The numbered ridge and three studies are still the main route. The night palette reuses the artwork, adapts the diagram and map colors and preserves the original interface evidence. Switch modes with the moon or sun.
-- About combines personal motivation and independent project ownership with only the previously approved employer, role names and dates. The SentriFace case study now covers the wider product work at a high level. Local and Remote are distinct in the Android study.
-- Contact remains LinkedIn and GitHub. No new personal information is required. Email, photograph, CV and additional employment details remain excluded.
-- No packages were added. The optional appearance control is the only executable client script. See [architecture](ARCHITECTURE.md) for preference handling and [design references](REFERENCES.md) for research limitations.
+The introduction uses the owner’s wording. About connects interface and architecture decisions to a concrete example of implementation review, simulator testing and release. The Edge study now explains offline review, keeping data local, licensing, the public site, enquiries and release preparation. The two changed social images were recaptured with the original composition. No dependency, layout, artwork source, appearance or navigation change was needed.
 
-## Candidate checks
+## Final checks
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Production builds | Pass | Node 24.22.3. Default root, Pages subpath and Firebase URL builds each produced five documents with 125 checked internal references and zero diagnostics. No upload. |
+| Changed pages | Pass | Chromium 156 on Linux, Home and Edge at 14 widths from 320 to 1920 CSS pixels in light and dark on both root and Pages. Reviewed phone and desktop captures. No overflow. |
+| Interaction and accessibility | Pass within scope | 16 axe scans at 390 and 1440 px on the two changed pages across both themes and bases found zero violations. Skip link, hero and mountain keyboard focus, reduced motion, appearance switch, touch emulation, scripts off, study navigation and 404 recovery passed. |
+| Preserved work | Pass | Compared with the verified build of `12d2eec`. Android Rescue, GNSS and 404 bodies were identical. Header, footer, styles, images, SVGs, link targets and experience dates matched. The previous full navigation and storage tests remain relevant to unchanged code. |
+| Sharing and privacy | Pass within scope | Canonicals, sitemap, robots, social tags, 1200 × 630 images, JSON-LD, notices and missing paths passed on root and Pages. Checked public output for unintended personal information and common credential patterns. |
+| Releases | Confirmed from supplied review | Published Android Rescue Local v3.1.0 and software-qualified GNSS pre-release v2.0.0 agree with the recorded sources. Physical acceptance remains separate. See [content evidence](CONTENT.md). |
+| Live destinations | Pending | Nine URLs match the approved list. The Cloud proxy blocked LinkedIn and SentriFace. GitHub web access was restricted. The checks establish URL consistency only. |
+| Native and performance | Pending | No Mac connected. No native Safari or Brave results or Mac Lighthouse samples. Use [the procedure](PERFORMANCE.md) on this candidate and retain all 12 measurements. |
+
+## Remaining decisions
+
+1. Owner accepts the final copy and confirms [image publication rights](CONTENT.md#publication-decisions). No additional personal details are needed.
+2. Before release, recheck live links and complete native and performance qualification. Keep the public Edge link under review given the earlier standby response.
+3. Wait for explicit approval before a push, merge or release. Follow [operations](OPERATIONS.md) after a merge. Use [delivery and rollback](DEPLOYMENT.md) for any later authorized release.
+
+## Previous visual review · 12d2eec
+
+### Checks on the previous candidate
 
 | Scope | Result | Evidence |
 | --- | --- | --- |
@@ -21,12 +39,6 @@ Started from verified remote main `0f13a24` in the dedicated portfolio repo. The
 | Content and privacy | Pass within scope | Nine external destinations match the reviewed list. No off-site resource requests observed in page loads. Common credential patterns, personal exclusions and build paths checked. No new project images. |
 | External evidence | Pending | Live reference and SentriFace requests were blocked. Only portfolio Git access was available. Earlier release evidence and the owner's brief support the descriptions. Recheck public links, release status and rights before publication. |
 | Device and performance qualification | Pending | Native Safari and Brave on Mac, and three sequential mobile Lighthouse measurements per primary page. Apply the [Mac procedure](PERFORMANCE.md) to the exact candidate SHA. Preserve the [older P4 record](QUALIFICATION.md) separately. |
-
-## Roadmap and approvals
-
-1. Owner reviews both palettes, contact copy, case study contributions and the public description of SentriFace product work. Confirm publication rights for the art, screen captures, fonts and social previews. Keep the documented licensing notices.
-2. Verify external destinations, Android Rescue Local 3.1.0 and GNSS 2.0.0 against current public evidence. Preserve simulator and physical acceptance distinctions. Complete native and performance checks before claiming qualification.
-3. Obtain explicit authorization for a dev push and for integration into main. After any merge follow the [documentation procedure](OPERATIONS.md). Agree on a single public origin and authorize any release separately. See [deployment and rollback](DEPLOYMENT.md).
 
 ---
 

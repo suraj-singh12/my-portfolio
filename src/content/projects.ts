@@ -38,8 +38,8 @@ export const projects: Project[] = [
       detail:
         'Running face matching locally keeps photos off a server. The trade-off is that browsing and search share one computer, so I prioritize keeping the interface responsive.',
     },
-    lead: 'I’m building a way to find a person in a photo collection without uploading anyone’s pictures.',
-    role: 'I define what needs to stay on the desktop and design how reviewers see and assess a possible match.',
+    lead: 'I’m building an offline desktop app that helps reviewers find photos of a person without uploading the collection.',
+    role: 'I design the architecture and review interface around two requirements. Sensitive photos stay on the device, and a person makes the final identification.',
     previewAlt: 'SentriFace Edge. An illustrated face formed from points on a dark background.',
     image: vision,
     art: 'vision',
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     outcome: {
       title: 'Preparing for a desktop release',
       detail:
-        'I’m designing setup to show reviewers where their photos stay before they open a collection. I also handle documentation and release testing.',
+        'I plan how to qualify a build for release, with tests for setup, secure local data handling and offline review. I also work on deployment automation and documentation.',
       limits:
         'Edge is in development. The illustrations show the proposed workflow.',
     },
