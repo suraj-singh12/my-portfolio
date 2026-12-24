@@ -3,3 +3,7 @@ dist/
 .astro/
 .env*
 .DS_Store
+
+# Local Firebase Hosting cache and CLI logs
+.firebase/
+firebase-debug*.log

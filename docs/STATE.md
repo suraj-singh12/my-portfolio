@@ -1,3 +1,9 @@
+# Main · Manual Firebase Hosting
+
+Portfolio v2 was promoted at `d9eb465`. The previous source remains on `release/legacy-main`. The [Firebase CLI setup](DEPLOYMENT.md) targets the existing site and validates an Astro build with the Firebase URL before upload. No deployment ran during setup.
+
+Root, Pages subpath and Firebase builds passed validation with five documents and 125 internal references each. The Firebase CLI 16.0.1 predeploy hook and local static server were exercised without an upload. All four routes, sitemap, robots and homepage preview returned 200. A missing route returned the custom 404. Live account access and the deployed version were not tested.
+
 # P4 · Qualification pending
 
 See the [qualification matrix, performance evidence and owner checklist](QUALIFICATION.md) for the review of `4870cfb`. P4 changes documentation only. The P3.1 handoff below records the approved implementation.

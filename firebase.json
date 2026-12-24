@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "portfolio-suraj-singh",
+    "public": "dist",
+    "predeploy": [
+      "npm run validate:firebase"
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

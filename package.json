@@ -9,6 +9,7 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
+    "validate:firebase": "SITE_URL=https://portfolio-suraj-singh.web.app/ npm run validate",
     "validate": "npm run check && npm run build && node scripts/check-dist.mjs"
   },
   "dependencies": { "astro": "7.5.3" },
