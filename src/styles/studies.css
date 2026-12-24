@@ -1,8 +1,6 @@
 .study {
   --space: clamp(54px, 6.3vw, 90px);
   --gap: clamp(30px, 5vw, 82px);
-  --tint: #efeee7;
-  --pine: #153d31;
 }
 .study .guide,
 .study .next {

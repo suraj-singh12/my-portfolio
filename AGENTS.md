@@ -1,9 +1,9 @@
-# Before changing this site
+# Start here
 
-Read README.md, docs/STATE.md, docs/ARCHITECTURE.md and docs/CONTENT.md first. For layout, assets or interaction, also read docs/DESIGN_SYSTEM.md. For URLs, tooling, CI or releases, read docs/DEPLOYMENT.md. Check the working tree and preserve unrelated edits.
+Read [README](README.md), [current state and roadmap](docs/STATE.md), [architecture and mind map](docs/ARCHITECTURE.md), [content](docs/CONTENT.md) and [operating procedures](docs/OPERATIONS.md). Read [design](docs/DESIGN_SYSTEM.md) for visual work and [delivery](docs/DEPLOYMENT.md) for URLs, tooling, CI and releases. Check the working tree before editing. Preserve unrelated changes.
 
-- Use the public sources in the content guide. Keep private material out of the whole tree, metadata, generated assets, logs and build output. Do not invent achievements or write about unreleased functionality as delivered.
-- Keep the site static and navigable without scripts. Extend typed data and existing components. Use the path helpers for all internal URLs.
-- Continue the owner-authorized feature/portfolio-v2 migration branch. Preserve legacy main and Firebase hosting. Establish dev only after owner approval of the integration plan. Never publish, push, merge, alter settings or change DNS without explicit authorization.
-- Run npm run validate with both the default and a repository-path SITE_URL. Test keyboard focus, reduced motion, JavaScript disabled and small screens. Inspect real captures if the rendering changed.
-- Update relevant docs and verification evidence. Never treat a local run as proof of deployment or a simulator as proof of physical acceptance.
+- Work in this dedicated portfolio repository. Use `dev` for integration. Keep `main` stable and `release/legacy-main` as the legacy source snapshot. Get explicit authorization for pushes, merges, releases, environment changes and DNS. Do not modify product repositories or services.
+- Use owner-approved evidence. Protect private material everywhere, including docs, Git history, logs, screenshots, metadata and builds. Do not infer employment details or present simulation as field acceptance.
+- Keep the static site usable with scripts disabled. Only the appearance preference needs client code. Extend typed content and use the internal URL helpers.
+- Follow the verification checklist before acceptance. Keep Mac performance qualification separate from Cloud checks.
+- **After every merge into main**, verify and update all affected repository and user documentation against the merged revision. Keep setup and deployment instructions simple. Record what was actually released, separately from source changes.

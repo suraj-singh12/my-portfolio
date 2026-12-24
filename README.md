@@ -1,8 +1,8 @@
 # Suraj Singh · Portfolio
 
-P3.1 introduces Suraj Singh’s desktop, Android and computer vision work alongside his previous engineering experience. The mountain route and gallery lead to three case studies. Visitors can connect on LinkedIn or explore public code on GitHub. All reading and navigation work without scripts.
+A static Astro portfolio for Suraj Singh. The mountain links to three case studies. The rest of the homepage covers engineering decisions, independent projects, previous experience and contact. Use the sun or moon in the header to change appearance. With scripts disabled the site follows the system theme and every link still works.
 
-See the [P4 qualification matrix and remaining approvals](docs/QUALIFICATION.md) and [P3.1 content comparison](docs/STATE.md). Portfolio v2 is on `main`. Publication is a separate manual step.
+**Status** · The candidate on `dev` awaits visual acceptance. `main` holds the approved version. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
 
 ## Run locally
 
@@ -27,9 +27,13 @@ npm run preview
 
 The default canonical target is the **proposed** custom domain. No domain or publication is required to run locally. The manual Pages workflow takes the actual address from GitHub.
 
-## Firebase Hosting
+## Edit the portfolio
 
-The owner can publish from the repository root on macOS with Node 24 and an authenticated Firebase CLI. The last command replaces the live site at <https://portfolio-suraj-singh.web.app/>.
+Use [site.ts](src/content/site.ts) for the introduction, profile links, contact text and experience. Use [projects.ts](src/content/projects.ts) for the gallery, project status and case summaries. See [the content guide](docs/CONTENT.md) before changing sources, screenshots or personal details.
+
+## Firebase Hosting after approval
+
+After separate merge and release approval, the owner can publish from the repository root on macOS with Node 24 and an authenticated Firebase CLI. The last command replaces the live site at <https://portfolio-suraj-singh.web.app/>.
 
 ```sh
 git switch main

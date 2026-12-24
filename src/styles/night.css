@@ -1,0 +1,25 @@
+/* This sheet follows the system preference unless the reader overrides it. */
+html:root {
+  color-scheme: dark;
+  --paper: #10171f;
+  --ink: #f7f3e9;
+  --text: #ced4da;
+  --muted: #a6b2bd;
+  --line: #35434f;
+  --accent: #ff7847;
+  --rust: #ff9368;
+  --hover: #ffbb95;
+  --tint: #1c2934;
+  --marker: #23323f;
+  --ridge-blend: screen;
+  --ridge-filter: invert(1) hue-rotate(180deg) contrast(1.1) brightness(.93);
+  --logo: invert(1);
+  --sun: block;
+  --moon: none;
+  --atlas: #16262b;
+  --mat: #223c3a;
+  --receipt: #19332e;
+  --receipt-ink: #f0f6ee;
+  --receipt-text: #cee1d7;
+  --receipt-line: #416158;
+}

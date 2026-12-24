@@ -12,7 +12,7 @@ const released = projects.find((project) => project.slug === 'android-rescue');
     {released?.release && (
       <a class="release link" href={released.url + '/releases/tag/' + released.release}>
         <span>Released</span>
-        {released.name} {released.release}
+        {released.name} Local {released.release}
         <Icon size={16} />
       </a>
     )}
@@ -126,7 +126,8 @@ const released = projects.find((project) => project.slug === 'android-rescue');
     flex-direction: row-reverse;
     align-items: center;
     background: #111210;
-    color: var(--paper);
+    color: #f9f8f4;
+    box-shadow: 0 0 0 1px var(--line);
     overflow: hidden;
   }
   article:first-child .info {
@@ -153,6 +154,11 @@ const released = projects.find((project) => project.slug === 'android-rescue');
   }
   article:first-child .read {
     padding-top: 30px;
+  }
+  @media (max-width: 365px) {
+    .release span {
+      display: none;
+    }
   }
   @media (max-width: 1050px) {
     article:first-child :global(.art) {

@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+  --tint: #efeee7;
   --paper: #f9f8f4;
   --ink: #1b1b19;
   --text: #484844;
@@ -46,11 +48,11 @@ img {
   height: auto;
 }
 ::selection {
-  color: var(--ink);
+  color: #1b1b19;
   background: #ffd1bb;
 }
 :focus-visible {
-  outline: 3px solid #bb3b11;
+  outline: 3px solid var(--rust);
   outline-offset: 5px;
 }
 .wrap {
@@ -62,7 +64,7 @@ img {
   position: absolute;
   z-index: 10;
   background: var(--ink);
-  color: white;
+  color: var(--paper);
   padding: 12px;
   top: 1rem;
   left: 1rem;
@@ -90,6 +92,9 @@ header,
 }
 header {
   height: clamp(84px, 6.35vw, 100px);
+}
+.brand img {
+  filter: var(--logo, none);
 }
 .brand {
   width: 53px;
@@ -151,7 +156,7 @@ p {
 }
 .button {
   background: var(--ink);
-  color: white;
+  color: var(--paper);
   gap: 22px;
   padding: 17px 25px;
   border-radius: 50px;
@@ -186,9 +191,9 @@ p {
   }
   .button:hover,
   .contact:hover {
-    background: #383834;
-    color: white;
-    border-color: #383834;
+    background: var(--hover, #383834);
+    color: var(--paper);
+    border-color: var(--hover, #383834);
   }
 }
 @media (max-width: 1000px) {
@@ -209,7 +214,7 @@ p {
   }
   nav {
     font-size: 14px;
-    gap: 4vw;
+    gap: clamp(5px, 2.25vw, 14px);
   }
   .contact {
     padding-inline: 12px;
@@ -228,9 +233,8 @@ p {
     font-size: 12px;
   }
 }
-@media (max-width: 405px) {
+@media (max-width: 450px) {
   nav {
-    gap: 3vw;
     font-size: 13px;
   }
   .contact {
@@ -281,9 +285,6 @@ nav a:not(.contact) {
   min-width: 44px;
 }
 @media (max-width: 650px) {
-  nav {
-    gap: clamp(5px, 2.25vw, 14px);
-  }
   .connect {
     gap: 24px;
   }
@@ -296,8 +297,10 @@ nav a:not(.contact) {
     height: 62px;
   }
   nav {
-    gap: 6px;
+    gap: clamp(2px, 10vw - 30px, 6px);
   }
+}
+@media (max-width: 374px) {
   .contact svg {
     display: none;
   }

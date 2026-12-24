@@ -1,3 +1,37 @@
+# Dev · Awaiting visual acceptance
+
+Started from verified remote main `0f13a24` in the dedicated portfolio repo. The candidate is local to `dev`. No push, merge, public deployment, DNS, Pages setting, Firebase configuration or product repository change was made.
+
+## What to review
+
+- The numbered ridge and three studies are still the main route. The night palette reuses the artwork, adapts the diagram and map colors and preserves the original interface evidence. Switch modes with the moon or sun.
+- About combines personal motivation and independent project ownership with only the previously approved employer, role names and dates. The SentriFace case study now covers the wider product work at a high level. Local and Remote are distinct in the Android study.
+- Contact remains LinkedIn and GitHub. No new personal information is required. Email, photograph, CV and additional employment details remain excluded.
+- No packages were added. The optional appearance control is the only executable client script. See [architecture](ARCHITECTURE.md) for preference handling and [design references](REFERENCES.md) for research limitations.
+
+## Candidate checks
+
+| Scope | Result | Evidence |
+| --- | --- | --- |
+| Production output | Pass | Node 24.22.3, root, GitHub Pages subdirectory and Firebase canonical builds. Zero diagnostics, five documents and 125 internal references in each. |
+| Responsive layout | Pass | Linux Chromium 156.0.8078.79, both themes, both root and Pages previews, five documents, 30 widths from 320 to 1920 px. Fixed a narrow header target and a release label wrap. Reviewed desktop, tablet and phone captures. |
+| Accessibility | Pass within scope | 40 axe scans across both themes, bases, five documents and two viewport sizes found zero violations. Skip link, reduced motion, gallery, next-study navigation and 328 keyboard focus stops passed. Touch and screen dimensions were emulated. |
+| Appearance | Pass | System light and dark, keyboard toggle, cross-page persistence when storage is allowed, fallback with storage blocked and script-free navigation in both schemes. |
+| Metadata and routes | Pass | Four canonical URLs per build, four social images at 1200 × 630, JSON-LD, sitemap, robots, license files and 404 recovery checked under root and Pages. Gzipped root HTML was 8,026–9,925 bytes per primary page. |
+| Content and privacy | Pass within scope | Nine external destinations match the reviewed list. No off-site resource requests observed in page loads. Common credential patterns, personal exclusions and build paths checked. No new project images. |
+| External evidence | Pending | Live reference and SentriFace requests were blocked. Only portfolio Git access was available. Earlier release evidence and the owner's brief support the descriptions. Recheck public links, release status and rights before publication. |
+| Device and performance qualification | Pending | Native Safari and Brave on Mac, and three sequential mobile Lighthouse measurements per primary page. Apply the [Mac procedure](PERFORMANCE.md) to the exact candidate SHA. Preserve the [older P4 record](QUALIFICATION.md) separately. |
+
+## Roadmap and approvals
+
+1. Owner reviews both palettes, contact copy, case study contributions and the public description of SentriFace product work. Confirm publication rights for the art, screen captures, fonts and social previews. Keep the documented licensing notices.
+2. Verify external destinations, Android Rescue Local 3.1.0 and GNSS 2.0.0 against current public evidence. Preserve simulator and physical acceptance distinctions. Complete native and performance checks before claiming qualification.
+3. Obtain explicit authorization for a dev push and for integration into main. After any merge follow the [documentation procedure](OPERATIONS.md). Agree on a single public origin and authorize any release separately. See [deployment and rollback](DEPLOYMENT.md).
+
+---
+
+# Historical records
+
 # Main · Manual Firebase Hosting
 
 Portfolio v2 was promoted at `d9eb465`. The previous source remains on `release/legacy-main`. The [Firebase CLI setup](DEPLOYMENT.md) targets the existing site and validates an Astro build with the Firebase URL before upload. No deployment ran during setup.

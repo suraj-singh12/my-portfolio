@@ -2,7 +2,11 @@
 
 Suraj’s brief supplies the first-person perspective and describes his contributions. The role is a personal positioning statement. Do not infer employers, dates, audience size, qualifications or exclusive authorship. The engineering judgments are editorial summaries of the described work. Recheck all release labels before publication.
 
-## Evidence reviewed on 24 December 2026
+## Current review
+
+The owner’s design brief supports a brief mention of secure licensing, the SentriFace site and enquiry process, deployment automation and release tools. These are responsibilities, with no claims about certification, commercial availability or customers. Keep this inside the Edge case study. Keep the earlier maturity labels until the owner or public records confirm a change. The Cloud network did not allow a fresh public release review. The public project titles remain aligned with the recorded release names. Android Rescue Bridge is the wider project, with Local and a distinct Remote prototype.
+
+## Previously recorded evidence
 
 - The owner approved [LinkedIn](https://www.linkedin.com/in/suraj-singh-5092/) and the existing [GitHub profile](https://github.com/suraj-singh12). The hero links to LinkedIn. Keep both profiles aligned in the footer, Person schema and `scripts/check-dist.mjs`. Email, CV and portrait are excluded. Never copy historical contact details or personal assets from the legacy site without explicit approval.
 - The owner confirmed independent projects and approved these past JPMorgan Chase roles and dates only. Software Engineer I ran from January 2024 through April 2025. The software engineering internship ran from May through July 2023. Omit employer-specific duties, location and current employment claims. The short hero line uses the approved past engineering role. Keep the exact title and dates under Experience. “Software Engineer & Product Builder” describes the portfolio work.
@@ -15,7 +19,7 @@ Suraj’s brief supplies the first-person perspective and describes his contribu
 
 ## Editing
 
-Update identity and contacts in `src/content/site.ts`. Experience lives on the home page. Review the contact assertions alongside any approved changes. For a new project, add an approved local image in `src/assets` and an entry in `src/content/projects.ts`. Use a stable slug, concise status, specific contribution, descriptive caption, source URL, a decision heading and rationale, an outcome with limitations and a social image description. Create a matching static route in `src/pages/work/` using the Study layout. Import just that project’s narrative, and look up the typed record by slug. Add a 1200 × 630 JPEG at `public/previews/<slug>.jpg`. An optional release tag enables release notes. Keep the gallery artwork in Artwork.astro and the case hero in studies/Opening.astro. The gallery, next link, metadata and sitemap follow the array. The first three entries occupy the ridge. The Android release link is derived from its slug and release tag. Check that the tag is still public before changing that link.
+Update identity, contacts, About and employment dates in `src/content/site.ts`. Store month values as YYYY-MM. The homepage formats them in UTC. Review the approved destination list and contact assertions in `scripts/check-dist.mjs` alongside any approved URL change. For a new project, add an approved local image in `src/assets` and an entry in `src/content/projects.ts`. Use a stable slug, concise status, specific contribution, descriptive caption, source URL, a decision heading and rationale, an outcome with limitations and a social image description. Create a matching static route in `src/pages/work/` using the Study layout. Import just that project’s narrative, and look up the typed record by slug. Add a 1200 × 630 JPEG at `public/previews/<slug>.jpg`. An optional release tag enables release notes. Keep the gallery artwork in Artwork.astro and the case hero in studies/Opening.astro. The gallery, next link, metadata and sitemap follow the array. The first three entries occupy the ridge. The Android release link is derived from its slug and release tag. Check that the tag is still public before changing that link.
 
 ## Rights and provenance
 

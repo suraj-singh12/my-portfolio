@@ -12,11 +12,22 @@ if (process.env.SITE_URL) {
   if (!expected.pathname.endsWith('/')) expected.pathname += '/';
   assert.equal(site.href, expected.href);
 }
+const appearance = readFileSync(new URL('../src/appearance.js', import.meta.url), 'utf8').trim();
 const sitemap = read('sitemap.xml');
 assert(read('robots.txt').includes(site.href + 'sitemap.xml'));
 assert(!files.some((path) => path.endsWith('.map')));
 // Keep the visible contact options and structured profile in sync with owner approval.
 const contacts = ['https://www.linkedin.com/in/suraj-singh-5092/', 'https://github.com/suraj-singh12'];
+// Only explicitly reviewed public destinations can leave the static site.
+const [linkedin, github] = contacts;
+const rescue = github + '/android-rescue-bridge';
+const gnss = github + '/gnss-android-tracking';
+const destinations = new Set([
+  linkedin, github, 'https://sentriface.in/',
+  rescue, rescue + '/releases/tag/v3.1.0',
+  rescue + '/blob/main/android-rescue-local/docs/ACCEPTANCE_69.md',
+  gnss, gnss + '/releases/tag/v2.0.0', gnss + '/blob/main/docs/architecture.md',
+]);
 const hero = read('index.html').match(/<section class="hero"[^>]*>(.*?)<\/section>/s)[1];
 assert(hero.includes('href="' + contacts[0] + '"'), 'Missing approved LinkedIn profile in hero');
 let checks = 0;
@@ -47,7 +58,11 @@ for (const file of html) {
     }
     if (file.startsWith('work/')) assert.equal(graph['@graph'][1].image, preview);
   }
-  assert(!/<script(?! type="application\/ld\+json")/.test(page), file + ' unexpected script');
+  const scripts = [...page.matchAll(/<script(?! type="application\/ld\+json")([^>]*)>(.*?)<\/script>/gs)];
+  assert.equal(scripts.length, 1, file + ' unexpected script count');
+  assert.equal(scripts[0][1], '', file + ' unexpected script attributes');
+  assert.equal(scripts[0][2].trim(), appearance, file + ' unexpected client code');
+  assert(page.includes('media="(prefers-color-scheme: dark)"'), file + ' missing system theme');
   assert(!/<link[^>]+rel="stylesheet"/.test(page), file + ' unexpected stylesheet request');
   const refs = [...page.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g)].map(
     (match) => match[1],
@@ -57,7 +72,10 @@ for (const file of html) {
   }
   for (const ref of refs) {
     const dest = new URL(ref, url);
-    if (dest.origin !== site.origin) continue;
+    if (dest.origin !== site.origin) {
+      assert(destinations.has(ref), file + ' unapproved external URL');
+      continue;
+    }
     assert(dest.pathname.startsWith(site.pathname), file + ' leaves base path at ' + ref);
     const path =
       dest.pathname.slice(site.pathname.length) + (dest.pathname.endsWith('/') ? 'index.html' : '');
@@ -68,5 +86,5 @@ for (const file of html) {
   }
 }
 console.log(
-  html.length + ' documents, ' + checks + ' internal references, no client JS or external CSS.',
+  html.length + ' documents, ' + checks + ' internal references, only the appearance script and inline styles.',
 );

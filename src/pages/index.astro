@@ -5,6 +5,9 @@ import Icon from '../components/Icon.astro';
 import Work from '../components/Work.astro';
 import Approach from '../components/Approach.astro';
 import { person } from '../content/site';
+const { employer, previousRole, roles } = person.experience;
+const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dateLabel = (value: string) => month.format(new Date(value + '-01T00:00:00Z'));
 ---
 
 <Page>
@@ -16,7 +19,7 @@ import { person } from '../content/site';
         </h1>
         <div class="role">{person.role}</div>
         <p class="summary">{person.intro}</p>
-        <p class="previous">Previously a Software&nbsp;Engineer at JPMorgan&nbsp;Chase.</p>
+        <p class="previous">Previously a {previousRole.replaceAll(' ', '\u00a0')} at {employer.replaceAll(' ', '\u00a0')}.</p>
         <div class="actions">
           <a class="button" href="#work">
             View work <Icon name="down" />
@@ -33,29 +36,20 @@ import { person } from '../content/site';
     <Work />
     <Approach />
     <section id="about" aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
+      <h2 id="experience">About me</h2>
       <div>
         <h3 class="statement">Independent projects</h3>
-        <p>
-          I set the direction for my personal and open-source projects, from the interface to the
-          underlying architecture. For SentriFace Edge, I’m designing how people review possible
-          face matches. For GNSS, I defined how Android phones sync positions with a laptop.
-        </p>
-        <p>
-          On Android Rescue, I designed how interrupted transfers resume, reviewed the code and
-          tested disconnects in a simulator. I managed the macOS release, shipping both an app
-          and a portable archive.
-        </p>
-        <h3 class="statement">JPMorgan Chase</h3>
+        {person.about.map(paragraph => <p>{paragraph}</p>)}
+        <h3 class="statement">{employer}</h3>
         <dl>
-          <div>
-            <dt>Software Engineer I</dt>
-            <dd><time datetime="2024-01">Jan 2024</time> – <time datetime="2025-04">Apr 2025</time></dd>
-          </div>
-          <div>
-            <dt>Software Engineering Intern</dt>
-            <dd><time datetime="2023-05">May 2023</time> – <time datetime="2023-07">Jul 2023</time></dd>
-          </div>
+          {roles.map(({ title, start, end }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>
+                <time datetime={start}>{dateLabel(start)}</time> – <time datetime={end}>{dateLabel(end)}</time>
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
     </section>

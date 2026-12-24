@@ -3,6 +3,9 @@ import { person, local, study } from '../content/site';
 import type { Project } from '../content/projects';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
+import Appearance from '../components/Appearance.astro';
+import night from '../styles/night.css?raw';
+import appearance from '../appearance.js?raw';
 
 interface Props {
   project?: Project;
@@ -56,6 +59,9 @@ const graph = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f8f4" />
+    <style is:inline id="night" media="(prefers-color-scheme: dark)" set:html={night} />
+    <script is:inline set:html={appearance} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={person.name} />
@@ -107,10 +113,11 @@ const graph = {
       <nav aria-label="Main">
         <a href={local('#work')}>Work</a>
         <a href={local('#approach')}>Approach</a>
-        <a href={local('#about')}>Experience</a>
+        <a href={local('#about')}>About</a>
         <a class="contact" href="#contact">
           Contact <Icon name="down" size={16} />
         </a>
+        <Appearance />
       </nav>
     </header>
     <main id="main">
@@ -123,8 +130,7 @@ const graph = {
             Get in touch<span>.</span>
           </h2>
           <p>
-            For engineering roles or collaborations, send me a message on LinkedIn. I’d love to hear
-            what you’re building.
+            {person.contact}
           </p>
         </div>
         <div class="actions">

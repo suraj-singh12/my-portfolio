@@ -32,7 +32,7 @@ const route =
       <path d="M220 286h24m-12-12v24M556 105h24m-12-12v24M1440 170h24m-12-12v24M1398 807h24m-12-12v24M1078 939h24m-12-12v24" />
     </g>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d={route} stroke="white" stroke-opacity=".8" stroke-width="8" />
+      <path d={route} stroke="var(--paper)" stroke-opacity=".8" stroke-width="8" />
       <path class="trail" d={route} stroke="var(--accent)" stroke-dasharray="11 10" stroke-width="5" />
     </g>
   </svg>
@@ -53,8 +53,8 @@ const route =
     height: 100%;
   }
   img {
-    mix-blend-mode: multiply;
-    filter: brightness(1.012);
+    mix-blend-mode: var(--ridge-blend, multiply);
+    filter: var(--ridge-filter, brightness(1.012));
     mask-image:
       linear-gradient(to right, transparent, #000 10%, #000 94%, transparent),
       linear-gradient(transparent, #000 10%, #000 90%, transparent);
@@ -113,7 +113,7 @@ const route =
     left: 50%;
     height: calc(var(--length) - 8px);
     background: var(--ink);
-    box-shadow: 1px 0 #fffe;
+    box-shadow: 1px 0 var(--paper);
   }
   .name {
     position: absolute;
@@ -122,8 +122,8 @@ const route =
     display: flex;
     align-items: center;
     gap: 8px;
-    background: var(--paper);
-    border: 1px solid #1b1b193b;
+    background: var(--marker, var(--paper));
+    border: 1px solid var(--line);
     border-radius: 5px;
     padding: 4px 10px 4px 4px;
     box-shadow: 0 2px 4px #1b1b1910;
@@ -135,7 +135,7 @@ const route =
     font: 500 12px/1 var(--mono);
     padding: 6px 5px;
     background: var(--ink);
-    color: white;
+    color: var(--paper);
     border-radius: 3px;
   }
   /* Make the visible annotation as easy to tap as its 44px pin link. */

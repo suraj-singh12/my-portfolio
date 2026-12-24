@@ -155,14 +155,14 @@ const checks = [
     margin: 0;
   }
   .feature {
-    background: #e1ece6;
+    background: var(--receipt, #e1ece6);
     border-radius: var(--radius);
     padding: clamp(34px, 5vw, 66px) 7%;
-    color: var(--pine);
+    color: var(--receipt-ink, #153d31);
   }
   .feature p {
     max-width: 66ch;
-    color: #2d473e;
+    color: var(--receipt-text, #2d473e);
   }
   table {
     border-collapse: collapse;
@@ -174,14 +174,14 @@ const checks = [
   caption {
     text-align: left;
     font-size: 14px;
-    color: #445d53;
+    color: var(--receipt-text, #445d53);
     caption-side: bottom;
     padding-top: 12px;
   }
   th,
   td {
     padding: 14px 0;
-    border-bottom: 1px solid #b0c8bc;
+    border-bottom: 1px solid var(--receipt-line, #b0c8bc);
     font-weight: 500;
   }
   thead th {
@@ -193,7 +193,7 @@ const checks = [
     font-size: 0.88em;
   }
   .break {
-    color: #a23311;
+    color: var(--rust);
   }
   td svg {
     vertical-align: middle;

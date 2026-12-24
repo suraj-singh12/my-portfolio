@@ -32,11 +32,11 @@ export const projects: Project[] = [
     platform: 'Desktop',
     status: 'In development',
     summary:
-      'A desktop app for reviewing sensitive photos offline. Face matching suggests pictures to inspect, and the reviewer makes the final call.',
+      'Find a person in a photo collection without uploading the pictures. Edge suggests possible matches on the desktop and leaves the decision to the reviewer.',
     decision: {
       title: 'Keep photos local',
       detail:
-        'I chose to run face matching on the reviewer’s computer so there’s no need to upload photos. My priority is to keep browsing responsive while the search runs.',
+        'Running face matching locally keeps photos off a server. The trade-off is that browsing and search share one computer, so I prioritize keeping the interface responsive.',
     },
     lead: 'I’m building a way to find a person in a photo collection without uploading anyone’s pictures.',
     role: 'I define what needs to stay on the desktop and design how reviewers see and assess a possible match.',
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     outcome: {
       title: 'Preparing for a desktop release',
       detail:
-        'I’m designing the setup process so reviewers know where their photos will stay before they open a collection. I also handle licensing, documentation and release testing.',
+        'I’m designing setup to show reviewers where their photos stay before they open a collection. I also handle documentation and release testing.',
       limits:
         'Edge is in development. The illustrations show the proposed workflow.',
     },
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       detail:
         'The Mac app and portable archive passed software qualification. Both require macOS 13 or later, Python and Android Platform-Tools. Neither package is signed or notarized.',
       limits:
-        'I still need to test reconnection with a physical phone and installation on a clean Mac. Rescue Remote is a separate prototype.',
+        'I still need to test reconnection with a physical phone and installation on a clean Mac. The Android Rescue Bridge project also includes Rescue Remote, a separate remote-access prototype.',
     },
   },
   {

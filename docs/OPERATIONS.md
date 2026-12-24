@@ -1,0 +1,21 @@
+# Operating procedures
+
+## Start a change
+
+1. Read [AGENTS.md](../AGENTS.md). Confirm this is the dedicated portfolio checkout with `git remote -v`, `git status -sb` and `git branch -vv`. Check the remote tips with `git ls-remote --heads origin`. Preserve any local work. Never include credentials in remote URLs.
+2. Use the existing `dev` branch for integration. If starting from a fresh clone before the first dev push, obtain the accepted development changes before editing. Keep the stable branch separate.
+3. Update [typed content and evidence](CONTENT.md) first. Review release tags and their qualification notes, then check each claim against those records. When offline, preserve the last verified wording and flag checks as pending. Check permission to reuse all visual material in the site and social images. Never add real personal tracks, files or face data.
+
+## Review a change
+
+- Run the [README commands](../README.md) for root, Pages and Firebase. The last build replaces `dist/`. Preview using the same base as the build. Check the homepage, all three case studies and an unknown nested path.
+- Inspect both color schemes at 320, 390, 768, 1024 and 1440 px and around each changed breakpoint. Check wrapping, image crops, contrast and legibility. Check with browser zoom, reduced motion, blocked storage and scripts off.
+- Tab through the skip link, navigation, appearance button, gallery, next study and footer. Activate with the keyboard. Test touch targets, theme changes across pages, all three mountain labels, image links and 404 recovery. Run an accessibility scan and inspect screenshots.
+- Confirm social metadata, canonical origin, sitemap, robots, contact links, license files and external destinations. Check `git diff --check`, staged changes, untracked files and generated output for accidental private data or credentials. Keep temporary output outside the repository. Record browser versions and distinguish emulation from native checks.
+- Update the state and evidence. Share a private preview, representative screenshots and open decisions for owner review. Wait for approval before a push or merge. Complete the [Mac checks](PERFORMANCE.md) against the intended revision before calling it qualified.
+
+## After every merge into main
+
+1. Check the merged SHA and changed files. Re-read every affected project document and user guide, including README, setup, editing instructions, operating procedures, diagrams, state, qualification and rollback guidance. Correct them to match the merged behavior. Record the revision reviewed and any remaining gaps.
+2. Verify the documented commands on that revision. Keep credentials and machine-specific paths out of examples. Reconcile dev with the approved main history when authorized. Avoid duplicate workflow runs.
+3. A merge and a public release are separate decisions. Follow [delivery and rollback](DEPLOYMENT.md) only with specific approval for the intended target. Record the previous live release, the new SHA, actual origin and post-release checks. If a rollback is needed, verify the target with the owner first.
