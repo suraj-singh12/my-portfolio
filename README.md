@@ -1,5 +1,7 @@
 # Suraj Singh · Portfolio
 
+[Owner guides](user-docs/README.md) · [Handoff](docs/HANDOFF.md) · [Tracker](docs/STATE.md) · [SOP](docs/OPERATIONS.md)
+
 A static Astro portfolio for Suraj Singh. The mountain links to three case studies. The rest of the homepage covers engineering decisions, independent projects, previous experience and contact. Use the sun or moon in the header to change appearance. With scripts disabled the site follows the system theme and every link still works.
 
 **Status** · The approved content and résumé link are on `main`. Publication is pending. See [state and roadmap](docs/STATE.md) for current checks and [the operating guide](docs/OPERATIONS.md) for review and release steps.
